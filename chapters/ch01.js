@@ -136,33 +136,34 @@ window.__BIOCHEM_REGISTER__(1, [
       },
       {
         s: 2,
-        w: "nutriGrid",
         kw: ["phototroph", "광영양생물", "chemotroph", "화학영양생물", "autotroph", "독립영양생물", "heterotroph", "종속영양생물"],
         h: `<h2>에너지원과 탄소원으로 생명체 분류하기</h2>
-          <p>생명체는 에너지를 빛에서 얻는지(<b>phototroph</b>) 화학 연료에서 얻는지(<b>chemotroph</b>), 탄소를 CO<sub>2</sub>에서 얻는지(<b>autotroph</b>) 유기물에서 얻는지(<b>heterotroph</b>)로 나뉘어요. 조합을 눌러 확인해 보세요.</p>
-          <div class="wpanel" id="c11_nt_box">
-            <div class="wrow">
-              <button class="wbtn on" data-nt="pa">Photoautotroph</button>
-              <button class="wbtn ghost" data-nt="ph">Photoheterotroph</button>
-              <button class="wbtn ghost" data-nt="ca">Chemoautotroph</button>
-              <button class="wbtn ghost" data-nt="ch">Chemoheterotroph</button>
+          <p>생명체는 에너지를 빛에서 얻는지(<span class="hl">phototroph</span>) 화학 연료에서 얻는지(<span class="hl">chemotroph</span>), 탄소를 CO<sub>2</sub>에서 얻는지(<b>autotroph</b>) 유기물에서 얻는지(<b>heterotroph</b>)로 나뉘어요.</p>
+          <div class="wpanel seq-panel" data-seq-label="다음 분류" id="c11_nt_box">
+            <div class="seq-head">
+              <div class="seq-count">01<span>/04</span></div>
+              <div class="seq-nav"></div>
             </div>
-            <div class="wpanel-stack" style="margin-top:8px">
-              <div class="wpanel-state" data-ns="pa" aria-hidden="false">
-                <div class="lbl">광독립영양 · 에너지원: 햇빛 · 탄소원: CO₂</div>
-                <p style="margin:4px 0 0"><b>식물, 조류, cyanobacteria(남조류)</b>는 물을 전자공여체로 써 산소를 만드는 산소적 광합성을 해요. 녹색·자색 황세균은 물 대신 H<sub>2</sub>S 등을 쓰는 무산소적 광합성을 해요.</p>
+            <div class="wpanel-stack">
+              <div class="wpanel-state seq-item" aria-hidden="false">
+                <div class="seq-title">Photoautotroph</div>
+                <div class="seq-meta">광독립영양 · 에너지원: 햇빛 · 탄소원: CO₂</div>
+                <p style="margin:0"><b>식물, 조류, cyanobacteria(남조류)</b>는 물을 전자공여체로 써 산소를 만드는 산소적 광합성을 해요. 녹색·자색 황세균은 물 대신 H<sub>2</sub>S 등을 쓰는 무산소적 광합성을 해요.</p>
               </div>
-              <div class="wpanel-state" data-ns="ph" aria-hidden="true">
-                <div class="lbl">광종속영양 · 에너지원: 햇빛 · 탄소원: 유기 화합물</div>
-                <p style="margin:4px 0 0"><b>녹색 비황세균, 자색 비황세균</b>처럼 빛으로 에너지를 얻되, 세포 구성 탄소는 주변의 유기 화합물에서 공급받아요.</p>
+              <div class="wpanel-state seq-item" aria-hidden="true">
+                <div class="seq-title">Photoheterotroph</div>
+                <div class="seq-meta">광종속영양 · 에너지원: 햇빛 · 탄소원: 유기 화합물</div>
+                <p style="margin:0"><b>녹색 비황세균, 자색 비황세균</b>처럼 빛으로 에너지를 얻되, 세포를 구성할 탄소는 주변의 유기 화합물에서 공급받아요.</p>
               </div>
-              <div class="wpanel-state" data-ns="ca" aria-hidden="true">
-                <div class="lbl">화학독립영양 · 에너지원: 무기물 산화 · 탄소원: CO₂</div>
-                <p style="margin:4px 0 0"><b>황·철·질소·수소 산화 세균</b>은 HS<sup>−</sup>→S<sup>0</sup>→SO<sub>4</sub><sup>2−</sup>, NO<sub>2</sub><sup>−</sup>→NO<sub>3</sub><sup>−</sup>, Fe<sup>2+</sup>→Fe<sup>3+</sup> 같은 무기 연료 산화로 에너지를 얻어요.</p>
+              <div class="wpanel-state seq-item" aria-hidden="true">
+                <div class="seq-title">Chemoautotroph</div>
+                <div class="seq-meta">화학독립영양 · 에너지원: 무기물 산화 · 탄소원: CO₂</div>
+                <p style="margin:0"><b>황·철·질소·수소 산화 세균</b>은 HS<sup>−</sup>→S<sup>0</sup>→SO<sub>4</sub><sup>2−</sup>, NO<sub>2</sub><sup>−</sup>→NO<sub>3</sub><sup>−</sup>, Fe<sup>2+</sup>→Fe<sup>3+</sup> 같은 무기 연료 산화로 에너지를 얻어요.</p>
               </div>
-              <div class="wpanel-state" data-ns="ch" aria-hidden="true">
-                <div class="lbl">화학종속영양 · 에너지원: 유기물 산화 · 탄소원: 유기 화합물</div>
-                <p style="margin:4px 0 0"><b>사람을 포함한 모든 동물, 대부분 진균·원생생물·세균</b>이 속해요. 최종 전자 수용체가 O<sub>2</sub>면 호기 호흡, 유기물이면 발효(유산균), 무기물이면 혐기 호흡을 해요.</p>
+              <div class="wpanel-state seq-item" aria-hidden="true">
+                <div class="seq-title">Chemoheterotroph</div>
+                <div class="seq-meta">화학종속영양 · 에너지원: 유기물 산화 · 탄소원: 유기 화합물</div>
+                <p style="margin:0"><b>사람을 포함한 모든 동물, 대부분 진균·원생생물·세균</b>이 속해요. 최종 전자 수용체가 O<sub>2</sub>면 호기 호흡, 유기물이면 발효(유산균), 무기물이면 혐기 호흡을 해요.</p>
               </div>
             </div>
           </div>`
@@ -241,9 +242,9 @@ window.__BIOCHEM_REGISTER__(1, [
             <div class="mol-wrap"><svg class="mol-svg" viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg"> <path class='bond-0 atom-1 atom-0' d='M 137.7,69.1 L 138.2,69.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-0 atom-1 atom-0' d='M 139.3,65.9 L 140.2,66.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-0 atom-1 atom-0' d='M 140.8,62.7 L 142.2,63.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-0 atom-1 atom-0' d='M 142.4,59.5 L 144.2,60.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-0 atom-1 atom-0' d='M 143.9,56.3 L 146.2,57.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-0 atom-1 atom-0' d='M 145.4,53.0 L 148.2,54.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-0 atom-1 atom-0' d='M 147.0,49.8 L 150.2,51.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-0 atom-1 atom-0' d='M 148.5,46.6 L 152.2,48.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-0 atom-1 atom-0' d='M 150.1,43.4 L 154.2,45.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-0 atom-1 atom-0' d='M 151.6,40.2 L 156.2,42.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-0 atom-1 atom-0' d='M 153.2,37.0 L 158.2,40.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-1 atom-1 atom-2' d='M 136.2,72.3 L 143.1,84.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-1 atom-1 atom-2' d='M 143.1,84.2 L 150.0,96.1' style='fill:none;fill-rule:evenodd;stroke:#3b82f6;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-2 atom-1 atom-3' d='M 136.2,72.3 L 97.2,72.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-3 atom-3 atom-4' d='M 100.6,72.3 L 93.3,59.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-3 atom-3 atom-4' d='M 93.3,59.7 L 86.1,47.2' style='fill:none;fill-rule:evenodd;stroke:#e05252;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-3 atom-3 atom-4' d='M 95.5,75.2 L 88.3,62.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-3 atom-3 atom-4' d='M 88.3,62.7 L 81.0,50.1' style='fill:none;fill-rule:evenodd;stroke:#e05252;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-4 atom-3 atom-5' d='M 97.2,72.3 L 90.3,84.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-4 atom-3 atom-5' d='M 90.3,84.2 L 83.5,96.1' style='fill:none;fill-rule:evenodd;stroke:#e05252;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 136.5,72.9 L 136.2,72.3 L 134.2,72.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 99.1,72.3 L 97.2,72.3 L 96.8,72.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path class='atom-2' d='M 153.3 100.5 L 156.9 106.4 Q 157.2 106.9, 157.8 108.0 Q 158.4 109.0, 158.4 109.1 L 158.4 100.5 L 159.9 100.5 L 159.9 111.6 L 158.4 111.6 L 154.5 105.2 Q 154.0 104.4, 153.5 103.6 Q 153.1 102.7, 152.9 102.4 L 152.9 111.6 L 151.5 111.6 L 151.5 100.5 L 153.3 100.5 ' fill='#3b82f6'/> <path class='atom-2' d='M 162.0 100.5 L 163.5 100.5 L 163.5 105.2 L 169.1 105.2 L 169.1 100.5 L 170.6 100.5 L 170.6 111.6 L 169.1 111.6 L 169.1 106.5 L 163.5 106.5 L 163.5 111.6 L 162.0 111.6 L 162.0 100.5 ' fill='#3b82f6'/> <path class='atom-2' d='M 172.8 111.2 Q 173.1 110.5, 173.7 110.1 Q 174.3 109.7, 175.2 109.7 Q 176.3 109.7, 176.9 110.3 Q 177.6 110.9, 177.6 112.0 Q 177.6 113.1, 176.8 114.1 Q 176.0 115.1, 174.3 116.3 L 177.7 116.3 L 177.7 117.1 L 172.8 117.1 L 172.8 116.4 Q 174.1 115.4, 174.9 114.7 Q 175.7 114.0, 176.1 113.3 Q 176.5 112.7, 176.5 112.0 Q 176.5 111.3, 176.2 110.9 Q 175.8 110.5, 175.2 110.5 Q 174.6 110.5, 174.2 110.8 Q 173.9 111.0, 173.6 111.5 L 172.8 111.2 ' fill='#3b82f6'/> <path class='atom-4' d='M 72.6 38.5 Q 72.6 35.9, 73.9 34.4 Q 75.2 32.9, 77.7 32.9 Q 80.1 32.9, 81.5 34.4 Q 82.8 35.9, 82.8 38.5 Q 82.8 41.2, 81.4 42.7 Q 80.1 44.3, 77.7 44.3 Q 75.3 44.3, 73.9 42.7 Q 72.6 41.2, 72.6 38.5 M 77.7 43.0 Q 79.4 43.0, 80.3 41.9 Q 81.2 40.7, 81.2 38.5 Q 81.2 36.4, 80.3 35.3 Q 79.4 34.2, 77.7 34.2 Q 76.0 34.2, 75.1 35.3 Q 74.2 36.3, 74.2 38.5 Q 74.2 40.8, 75.1 41.9 Q 76.0 43.0, 77.7 43.0 ' fill='#e05252'/> <path class='atom-5' d='M 61.7 100.6 L 63.2 100.6 L 63.2 105.3 L 68.9 105.3 L 68.9 100.6 L 70.4 100.6 L 70.4 111.6 L 68.9 111.6 L 68.9 106.5 L 63.2 106.5 L 63.2 111.6 L 61.7 111.6 L 61.7 100.6 ' fill='#e05252'/> <path class='atom-5' d='M 72.6 106.1 Q 72.6 103.4, 73.9 101.9 Q 75.2 100.5, 77.7 100.5 Q 80.1 100.5, 81.5 101.9 Q 82.8 103.4, 82.8 106.1 Q 82.8 108.8, 81.4 110.3 Q 80.1 111.8, 77.7 111.8 Q 75.3 111.8, 73.9 110.3 Q 72.6 108.8, 72.6 106.1 M 77.7 110.6 Q 79.4 110.6, 80.3 109.4 Q 81.2 108.3, 81.2 106.1 Q 81.2 103.9, 80.3 102.8 Q 79.4 101.7, 77.7 101.7 Q 76.0 101.7, 75.1 102.8 Q 74.2 103.9, 74.2 106.1 Q 74.2 108.3, 75.1 109.4 Q 76.0 110.6, 77.7 110.6 ' fill='#e05252'/> </svg><div class="mol-cap">L-Alanine (아미노산)</div></div>
             <div class="mol-wrap"><svg class="mol-svg" viewBox="0 0 250 165" xmlns="http://www.w3.org/2000/svg"> <path class='bond-0 atom-0 atom-1' d='M 199.7,67.2 L 192.8,77.2' style='fill:none;fill-rule:evenodd;stroke:#e05252;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-0 atom-0 atom-1' d='M 192.8,77.2 L 186.0,87.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-1 atom-2 atom-1' d='M 154.2,85.3 L 154.2,84.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-1 atom-2 atom-1' d='M 157.7,85.8 L 157.8,84.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-1 atom-2 atom-1' d='M 161.2,86.4 L 161.3,84.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-1 atom-2 atom-1' d='M 164.7,86.9 L 164.9,84.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-1 atom-2 atom-1' d='M 168.2,87.5 L 168.4,84.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-1 atom-2 atom-1' d='M 171.7,88.0 L 172.0,84.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-1 atom-2 atom-1' d='M 175.2,88.6 L 175.6,84.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-1 atom-2 atom-1' d='M 178.8,89.1 L 179.1,84.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-1 atom-2 atom-1' d='M 182.3,89.7 L 182.7,84.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-2 atom-2 atom-3' d='M 150.7,84.7 L 145.2,73.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-2 atom-2 atom-3' d='M 145.2,73.4 L 139.7,62.0' style='fill:none;fill-rule:evenodd;stroke:#e05252;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-3 atom-3 atom-4' d='M 126.6,52.2 L 113.2,51.2' style='fill:none;fill-rule:evenodd;stroke:#e05252;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-3 atom-3 atom-4' d='M 113.2,51.2 L 99.8,50.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-4 atom-4 atom-5' d='M 99.8,50.2 L 93.4,40.0 L 95.8,38.9 Z' style='fill:currentColor;fill-rule:evenodd;fill-opacity:1;stroke:currentColor;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path class='bond-4 atom-4 atom-5' d='M 91.8,27.5 L 87.0,29.8 L 93.4,40.0 L 95.8,38.9 Z' style='fill:#e05252;fill-rule:evenodd;fill-opacity:1;stroke:#e05252;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path class='bond-5 atom-4 atom-6' d='M 99.8,50.2 L 79.9,79.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-6 atom-6 atom-7' d='M 79.9,79.5 L 67.0,79.9 L 67.2,77.3 Z' style='fill:currentColor;fill-rule:evenodd;fill-opacity:1;stroke:currentColor;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path class='bond-6 atom-6 atom-7' d='M 54.5,75.0 L 54.1,80.3 L 67.0,79.9 L 67.2,77.3 Z' style='fill:#e05252;fill-rule:evenodd;fill-opacity:1;stroke:#e05252;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path class='bond-7 atom-6 atom-8' d='M 79.9,79.5 L 95.4,111.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-8 atom-8 atom-9' d='M 93.8,114.4 L 93.2,114.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-8 atom-8 atom-9' d='M 92.3,117.3 L 91.0,116.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-8 atom-8 atom-9' d='M 90.8,120.3 L 88.9,119.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-8 atom-8 atom-9' d='M 89.2,123.2 L 86.7,121.5' style='fill:none;fill-rule:evenodd;stroke:#e05252;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-8 atom-8 atom-9' d='M 87.7,126.2 L 84.5,124.0' style='fill:none;fill-rule:evenodd;stroke:#e05252;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-8 atom-8 atom-9' d='M 86.1,129.1 L 82.4,126.5' style='fill:none;fill-rule:evenodd;stroke:#e05252;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-8 atom-8 atom-9' d='M 84.6,132.0 L 80.2,129.1' style='fill:none;fill-rule:evenodd;stroke:#e05252;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-9 atom-8 atom-10' d='M 95.4,111.5 L 130.7,114.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path class='bond-10 atom-10 atom-11' d='M 130.7,114.0 L 137.2,124.3 L 134.8,125.5 Z' style='fill:currentColor;fill-rule:evenodd;fill-opacity:1;stroke:currentColor;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path class='bond-10 atom-10 atom-11' d='M 138.8,136.9 L 143.6,134.6 L 137.2,124.3 L 134.8,125.5 Z' style='fill:#e05252;fill-rule:evenodd;fill-opacity:1;stroke:#e05252;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path class='bond-11 atom-10 atom-2' d='M 130.7,114.0 L 150.7,84.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 150.4,84.1 L 150.7,84.7 L 149.7,86.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 100.5,50.2 L 99.8,50.2 L 98.8,51.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 80.9,78.1 L 79.9,79.5 L 80.7,81.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 94.6,109.9 L 95.4,111.5 L 97.1,111.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 129.0,113.9 L 130.7,114.0 L 131.7,112.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path class='atom-0' d='M 201.3 58.0 Q 201.3 55.6, 202.5 54.2 Q 203.7 52.9, 205.9 52.9 Q 208.2 52.9, 209.4 54.2 Q 210.6 55.6, 210.6 58.0 Q 210.6 60.4, 209.4 61.8 Q 208.1 63.2, 205.9 63.2 Q 203.7 63.2, 202.5 61.8 Q 201.3 60.4, 201.3 58.0 M 205.9 62.0 Q 207.5 62.0, 208.3 61.0 Q 209.1 60.0, 209.1 58.0 Q 209.1 56.0, 208.3 55.0 Q 207.5 54.0, 205.9 54.0 Q 204.4 54.0, 203.6 55.0 Q 202.8 56.0, 202.8 58.0 Q 202.8 60.0, 203.6 61.0 Q 204.4 62.0, 205.9 62.0 ' fill='#e05252'/> <path class='atom-0' d='M 212.1 53.0 L 213.5 53.0 L 213.5 57.3 L 218.6 57.3 L 218.6 53.0 L 220.0 53.0 L 220.0 63.0 L 218.6 63.0 L 218.6 58.4 L 213.5 58.4 L 213.5 63.0 L 212.1 63.0 L 212.1 53.0 ' fill='#e05252'/> <path class='atom-3' d='M 130.6 52.8 Q 130.6 50.4, 131.8 49.1 Q 133.0 47.7, 135.2 47.7 Q 137.4 47.7, 138.6 49.1 Q 139.8 50.4, 139.8 52.8 Q 139.8 55.3, 138.6 56.6 Q 137.4 58.0, 135.2 58.0 Q 133.0 58.0, 131.8 56.6 Q 130.6 55.3, 130.6 52.8 M 135.2 56.9 Q 136.7 56.9, 137.6 55.9 Q 138.4 54.8, 138.4 52.8 Q 138.4 50.8, 137.6 49.8 Q 136.7 48.8, 135.2 48.8 Q 133.7 48.8, 132.8 49.8 Q 132.0 50.8, 132.0 52.8 Q 132.0 54.8, 132.8 55.9 Q 133.7 56.9, 135.2 56.9 ' fill='#e05252'/> <path class='atom-5' d='M 69.9 13.3 L 71.2 13.3 L 71.2 17.6 L 76.4 17.6 L 76.4 13.3 L 77.7 13.3 L 77.7 23.4 L 76.4 23.4 L 76.4 18.7 L 71.2 18.7 L 71.2 23.4 L 69.9 23.4 L 69.9 13.3 ' fill='#e05252'/> <path class='atom-5' d='M 79.8 18.3 Q 79.8 15.9, 81.0 14.5 Q 82.2 13.2, 84.4 13.2 Q 86.6 13.2, 87.8 14.5 Q 89.0 15.9, 89.0 18.3 Q 89.0 20.7, 87.8 22.1 Q 86.6 23.5, 84.4 23.5 Q 82.2 23.5, 81.0 22.1 Q 79.8 20.8, 79.8 18.3 M 84.4 22.4 Q 85.9 22.4, 86.7 21.4 Q 87.6 20.3, 87.6 18.3 Q 87.6 16.3, 86.7 15.3 Q 85.9 14.3, 84.4 14.3 Q 82.9 14.3, 82.0 15.3 Q 81.2 16.3, 81.2 18.3 Q 81.2 20.3, 82.0 21.4 Q 82.9 22.4, 84.4 22.4 ' fill='#e05252'/> <path class='atom-7' d='M 30.0 72.0 L 31.4 72.0 L 31.4 76.3 L 36.5 76.3 L 36.5 72.0 L 37.9 72.0 L 37.9 82.0 L 36.5 82.0 L 36.5 77.4 L 31.4 77.4 L 31.4 82.0 L 30.0 82.0 L 30.0 72.0 ' fill='#e05252'/> <path class='atom-7' d='M 39.9 77.0 Q 39.9 74.6, 41.1 73.2 Q 42.3 71.9, 44.5 71.9 Q 46.8 71.9, 48.0 73.2 Q 49.2 74.6, 49.2 77.0 Q 49.2 79.4, 48.0 80.8 Q 46.7 82.2, 44.5 82.2 Q 42.3 82.2, 41.1 80.8 Q 39.9 79.4, 39.9 77.0 M 44.5 81.1 Q 46.1 81.1, 46.9 80.0 Q 47.7 79.0, 47.7 77.0 Q 47.7 75.0, 46.9 74.0 Q 46.1 73.0, 44.5 73.0 Q 43.0 73.0, 42.2 74.0 Q 41.4 75.0, 41.4 77.0 Q 41.4 79.0, 42.2 80.0 Q 43.0 81.1, 44.5 81.1 ' fill='#e05252'/> <path class='atom-9' d='M 60.9 135.8 L 62.3 135.8 L 62.3 140.1 L 67.4 140.1 L 67.4 135.8 L 68.8 135.8 L 68.8 145.9 L 67.4 145.9 L 67.4 141.2 L 62.3 141.2 L 62.3 145.9 L 60.9 145.9 L 60.9 135.8 ' fill='#e05252'/> <path class='atom-9' d='M 70.8 140.8 Q 70.8 138.4, 72.0 137.1 Q 73.2 135.7, 75.4 135.7 Q 77.7 135.7, 78.9 137.1 Q 80.1 138.4, 80.1 140.8 Q 80.1 143.3, 78.9 144.7 Q 77.6 146.0, 75.4 146.0 Q 73.2 146.0, 72.0 144.7 Q 70.8 143.3, 70.8 140.8 M 75.4 144.9 Q 77.0 144.9, 77.8 143.9 Q 78.6 142.8, 78.6 140.8 Q 78.6 138.9, 77.8 137.9 Q 77.0 136.9, 75.4 136.9 Q 73.9 136.9, 73.1 137.9 Q 72.3 138.8, 72.3 140.8 Q 72.3 142.9, 73.1 143.9 Q 73.9 144.9, 75.4 144.9 ' fill='#e05252'/> <path class='atom-11' d='M 141.6 146.0 Q 141.6 143.6, 142.8 142.2 Q 144.0 140.9, 146.2 140.9 Q 148.4 140.9, 149.6 142.2 Q 150.8 143.6, 150.8 146.0 Q 150.8 148.4, 149.6 149.8 Q 148.4 151.2, 146.2 151.2 Q 144.0 151.2, 142.8 149.8 Q 141.6 148.4, 141.6 146.0 M 146.2 150.1 Q 147.7 150.1, 148.5 149.0 Q 149.4 148.0, 149.4 146.0 Q 149.4 144.0, 148.5 143.0 Q 147.7 142.0, 146.2 142.0 Q 144.7 142.0, 143.8 143.0 Q 143.0 144.0, 143.0 146.0 Q 143.0 148.0, 143.8 149.0 Q 144.7 150.1, 146.2 150.1 ' fill='#e05252'/> <path class='atom-11' d='M 152.4 141.0 L 153.7 141.0 L 153.7 145.3 L 158.9 145.3 L 158.9 141.0 L 160.2 141.0 L 160.2 151.0 L 158.9 151.0 L 158.9 146.4 L 153.7 146.4 L 153.7 151.0 L 152.4 151.0 L 152.4 141.0 ' fill='#e05252'/> </svg><div class="mol-cap">α-D-Glucose (단당류)</div></div>
           </div>
-          <div class="layer" style="background:#4aa58b">1층 · Monomer 소단위<small>amino acid · nucleotide · glucose(단당) · fatty acid와 glycerol</small></div>
-          <div class="layer" style="background:#2f8a73;animation-delay:.12s">2층 · Macromolecule (공유결합)<small>단백질 · DNA/RNA · cellulose/glycogen</small></div>
-          <div class="layer" style="background:#1f6f5c;animation-delay:.24s">3층 · Supramolecular complex (비공유결합)<small>chromatin(DNA+histone) · ribosome(약 20 nm) · plasma membrane</small></div>`
+          <div class="layer" style="background:#3f3f46">1층 · Monomer 소단위<small>amino acid · nucleotide · glucose(단당) · fatty acid와 glycerol</small></div>
+          <div class="layer" style="background:#18181b;animation-delay:.12s">2층 · Macromolecule (공유결합)<small>단백질 · DNA/RNA · cellulose/glycogen</small></div>
+          <div class="layer" style="background:#0044ff;animation-delay:.24s">3층 · Supramolecular complex (비공유결합)<small>chromatin(DNA+histone) · ribosome(약 20 nm) · plasma membrane</small></div>`
       },
       {
         s: 4,
@@ -359,18 +360,18 @@ window.__BIOCHEM_REGISTER__(1, [
       },
       {
         s: 0,
-        w: "fgTabs",
         kw: ["functional group", "작용기", "hydroxyl", "하이드록실", "carbonyl", "카보닐", "carboxyl", "카복실", "amino", "아미노", "amido", "아미도", "imidazole", "이미다졸", "guanidinium", "구아니디늄", "sulfhydryl", "설프하이드릴", "thioester", "싸이오에스터", "phosphoryl", "포스포릴", "phosphoanhydride", "인산안하이드라이드"],
         h: `<h2>생체분자의 성질을 결정하는 주요 functional group(작용기)</h2>
-          <p>탄화수소 골격의 수소가 여러 <span class="hl">functional group(작용기)</span>으로 치환되면서 고유의 화학 반응성이 생겨요. 원소 계열별로 묶어 익혀 보세요.</p>
-          <div class="wpanel" id="c12_fg_box">
-            <div class="wrow">
-              <button class="wbtn on" data-fg="o">산소 계열 (O)</button>
-              <button class="wbtn ghost" data-fg="n">질소 계열 (N)</button>
-              <button class="wbtn ghost" data-fg="sp">황·인 계열 (S · P)</button>
+          <p>탄화수소 골격의 수소가 여러 <span class="hl">functional group(작용기)</span>으로 치환되면서 고유의 화학 반응성이 생겨요.</p>
+          <div class="wpanel seq-panel" data-seq-label="다음 작용기 계열" id="c12_fg_box">
+            <div class="seq-head">
+              <div class="seq-count">01<span>/03</span></div>
+              <div class="seq-nav"></div>
             </div>
-            <div class="wpanel-stack" style="margin-top:8px">
-              <div class="wpanel-state" data-fs="o" aria-hidden="false">
+            <div class="wpanel-stack">
+              <div class="wpanel-state seq-item" aria-hidden="false">
+                <div class="seq-title">산소 계열 (O)</div>
+                <div class="seq-meta">POLAR · HYDROGEN BONDING · ACIDITY</div>
                 <ul style="margin:0;padding-left:18px;font-size:calc(var(--fs) - 1.5px)">
                   <li><b>hydroxyl(R–OH, 하이드록실)</b>: 알코올의 극성 기, 수소결합 참여</li>
                   <li><b>carbonyl(C=O, 카보닐)</b>: 말단이면 aldehyde, 내부면 ketone</li>
@@ -378,7 +379,9 @@ window.__BIOCHEM_REGISTER__(1, [
                   <li><b>ether · ester · anhydride</b>: 지질과 대사 중간체 연결</li>
                 </ul>
               </div>
-              <div class="wpanel-state" data-fs="n" aria-hidden="true">
+              <div class="wpanel-state seq-item" aria-hidden="true">
+                <div class="seq-title">질소 계열 (N)</div>
+                <div class="seq-meta">BASICITY · PEPTIDE BOND · CATALYSIS</div>
                 <ul style="margin:0;padding-left:18px;font-size:calc(var(--fs) - 1.5px)">
                   <li><b>amino(R–NH₃⁺, 아미노)</b>: 생리 pH에서 양성자화된 염기성 기</li>
                   <li><b>amido(R–CO–NH₂, 아미도)</b>: 아미노산들을 잇는 peptide 결합의 핵심</li>
@@ -386,7 +389,9 @@ window.__BIOCHEM_REGISTER__(1, [
                   <li><b>imidazole · guanidinium</b>: histidine과 arginine 곁사슬의 기능 기</li>
                 </ul>
               </div>
-              <div class="wpanel-state" data-fs="sp" aria-hidden="true">
+              <div class="wpanel-state seq-item" aria-hidden="true">
+                <div class="seq-title">황·인 계열 (S · P)</div>
+                <div class="seq-meta">DISULFIDE · HIGH-ENERGY TRANSFER</div>
                 <ul style="margin:0;padding-left:18px;font-size:calc(var(--fs) - 1.5px)">
                   <li><b>sulfhydryl(R–SH) · disulfide(R¹–S–S–R²)</b>: cysteine과 단백질 구조 안정화</li>
                   <li><b>thioester(R¹–CO–S–R², 싸이오에스터)</b>: acetyl-CoA처럼 높은 아실기 전달 에너지</li>
@@ -725,24 +730,31 @@ window.__BIOCHEM_REGISTER__(1, [
         kw: ["효소", "enzyme", "transition state", "전이상태", "activation energy", "활성화 에너지", "ΔG‡", "촉매", "역학적 안정"],
         h: `<h2>효소는 activation energy(ΔG<sup>‡</sup>)만 낮춰 반응을 가속해요</h2>
           <p>생체 거대분자는 열역학적으로는 불안정하지만(분해 시 ΔG &lt; 0), 높은 활성화 장벽 때문에 저절로 분해되지 않는 <b>역학적 안정성</b>을 가져요. 효소는 <b>transition state(전이상태, ‡)</b>와 상보적으로 결합해 장벽을 낮춰 반응을 <b>10¹²배 이상</b> 빠르게 해요.</p>
-          <div class="wpanel" id="c13_enz_box">
-            <div class="wrow">
-              <button class="wbtn on" data-ez="cat">효소 촉매 경로 보기</button>
-              <button class="wbtn ghost" data-ez="uncat">비촉매 경로만 보기</button>
+          <div class="wpanel seq-panel" data-seq-label="효소 촉매 경로 보기" id="c13_enz_box">
+            <div class="seq-head">
+              <div class="seq-count">01<span>/02</span></div>
+              <div class="seq-nav"></div>
             </div>
-            <svg viewBox="0 0 320 128" aria-label="효소 촉매와 활성화 에너지 곡선">
-              <line x1="26" y1="112" x2="306" y2="112" stroke="var(--sub)" stroke-width="1.2"/>
-              <line x1="26" y1="12" x2="26" y2="112" stroke="var(--sub)" stroke-width="1.2"/>
-              <path d="M 36,62 L 80,62 C 115,62 128,16 160,16 C 192,16 208,94 242,94 L 296,94" fill="none" stroke="var(--pharm)" stroke-width="2.5" stroke-dasharray="5 3"/>
-              <path id="c13_cat_path" d="M 36,62 L 80,62 C 115,62 132,44 160,44 C 188,44 208,94 242,94 L 296,94" fill="none" stroke="var(--brand)" stroke-width="3"/>
-              <line x1="268" y1="62" x2="268" y2="94" stroke="var(--gold)" stroke-width="2"/>
-              <text x="274" y="82" fill="var(--gold)" font-size="11.5" font-weight="700">ΔG 불변</text>
-              <text x="42" y="55" fill="var(--ink)" font-size="11" font-weight="700">반응물 A</text>
-              <text x="242" y="107" fill="var(--ink)" font-size="11" font-weight="700">생성물 B</text>
-              <text id="c13_ez_lbl" x="160" y="37" text-anchor="middle" fill="var(--brand)" font-size="11.5" font-weight="700">ΔG‡ 크게 감소 (속도 10¹²배+)</text>
+            <svg viewBox="0 0 320 124" aria-label="효소 촉매와 활성화 에너지 곡선">
+              <line x1="26" y1="108" x2="306" y2="108" stroke="var(--sub)" stroke-width="1.2"/>
+              <line x1="26" y1="12" x2="26" y2="108" stroke="var(--sub)" stroke-width="1.2"/>
+              <path d="M 36,60 L 80,60 C 115,60 128,16 160,16 C 192,16 208,90 242,90 L 296,90" fill="none" stroke="var(--sub)" stroke-width="2.2" stroke-dasharray="5 3"/>
+              <path id="c13_cat_path" d="M 36,60 L 80,60 C 115,60 132,42 160,42 C 188,42 208,90 242,90 L 296,90" fill="none" stroke="var(--brand)" stroke-width="3" style="opacity:0.08;transition:opacity .3s"/>
+              <line x1="268" y1="60" x2="268" y2="90" stroke="var(--gold)" stroke-width="2"/>
+              <text x="274" y="79" fill="var(--gold)" font-size="11.5" font-weight="700">ΔG 불변</text>
+              <text x="42" y="53" fill="var(--ink)" font-size="11" font-weight="700">반응물 A</text>
+              <text x="242" y="103" fill="var(--ink)" font-size="11" font-weight="700">생성물 B</text>
+              <text id="c13_ez_lbl" x="160" y="34" text-anchor="middle" fill="var(--sub)" font-size="11.5" font-weight="700">비촉매 경로: 높은 활성화 장벽 (매우 느림)</text>
             </svg>
-          </div>
-          <p class="read">효소는 대부분 단백질이지만 일부 RNA 분자도 촉매로 작용해요. 효소는 반응 후 소모되지 않으며 평형(ΔG)을 바꾸지 않아요.</p>`
+            <div class="wpanel-stack" style="margin-top:6px">
+              <div class="wpanel-state seq-item" aria-hidden="false">
+                <p class="read" style="margin:0"><b>01 · 비촉매 경로</b>: 반응이 자발적(ΔG &lt; 0)이어도 ΔG<sup>‡</sup>가 높아 생물 시간 단위에서는 거의 진행하지 않아요.</p>
+              </div>
+              <div class="wpanel-state seq-item" aria-hidden="true">
+                <p class="read" style="margin:0"><b>02 · 효소 촉매 경로</b>: 효소가 transition state를 안정화해 ΔG<sup>‡</sup>만 크게 낮춰요. 평형(ΔG)은 변하지 않으며 효소는 소모되지 않아요.</p>
+              </div>
+            </div>
+          </div>`
       },
       {
         s: 3,
@@ -820,18 +832,18 @@ window.__BIOCHEM_REGISTER__(1, [
         calc();
       },
       enzBarrier(root) {
-        const btns = [...root.querySelectorAll("[data-ez]")];
+        const box = root.querySelector("#c13_enz_box");
         const catPath = root.querySelector("#c13_cat_path");
         const lbl = root.querySelector("#c13_ez_lbl");
-        if (!btns.length || !catPath) return;
-        const setMode = m => {
-          btns.forEach(b => { b.className = "wbtn " + (b.dataset.ez === m ? "on" : "ghost"); });
-          const show = m === "cat";
+        if (!box || !catPath) return;
+        const apply = idx => {
+          const show = idx === 1;
           catPath.style.opacity = show ? "1" : "0.08";
           lbl.textContent = show ? "ΔG‡ 크게 감소 (속도 10¹²배+)" : "비촉매 경로: 높은 활성화 장벽 (매우 느림)";
-          lbl.setAttribute("fill", show ? "var(--brand)" : "var(--pharm)");
+          lbl.setAttribute("fill", show ? "var(--brand)" : "var(--sub)");
         };
-        btns.forEach(b => { b.onclick = () => setMode(b.dataset.ez); });
+        box.addEventListener("seqchange", e => apply(e.detail.index));
+        apply(0);
       }
     }
   },
@@ -918,7 +930,7 @@ window.__BIOCHEM_REGISTER__(1, [
               <button class="wbtn" id="c14_fix">template으로 복구</button>
               <button class="wbtn ghost" id="c14_dmg">무작위 손상</button>
             </div>
-            <p class="read" id="c14_msg" style="margin:6px 0 0;min-height:2.8em">A–T, G–C 상보쌍이 모두 정상이에요.</p>
+            <p class="read" id="c14_msg" style="margin:6px 0 0;min-height:3.4em">A–T, G–C 상보쌍이 모두 정상이에요.</p>
           </div>`
       },
       {
@@ -975,7 +987,7 @@ window.__BIOCHEM_REGISTER__(1, [
           s2El.innerHTML = orig.map(b => `<span style="display:grid;place-items:center;padding:7px 0;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:14px">${comp[b]}</span>`).join("");
           const badCnt = state.filter(x => x === "✕").length;
           msgEl.textContent = badCnt
-            ? `가닥 1에 ${badCnt}곳 손상! 가닥 2를 template으로 복구할 수 있어요.`
+            ? `가닥 1에 ${badCnt}곳 손상! 가닥 2를 본틀로 복구하세요.`
             : "A–T, G–C 상보쌍이 모두 정상이에요.";
           s1El.querySelectorAll("[data-bi]").forEach(btn => {
             btn.onclick = () => {
@@ -1050,9 +1062,9 @@ window.__BIOCHEM_REGISTER__(1, [
         kw: ["RNA world", "RNA 세계", "자가복제", "촉매", "ribozyme", "DNA", "단백질"],
         h: `<h2>DNA와 단백질 중 누가 먼저였을까: RNA world</h2>
           <p>오늘날 DNA는 유전정보를 저장하고 단백질 효소는 DNA 복제를 촉매해요. 그럼 둘 중 어느 쪽이 먼저였을까요? 유력한 답은 <b>정보 저장과 촉매 기능을 둘 다 가진 RNA(또는 RNA 유사 분자)</b>가 먼저였다는 <span class="hl">RNA world(RNA 세계)</span> 가설이에요.</p>
-          <div class="layer" style="background:#4aa58b">1 · 원시 유기물 → 짧은 RNA(또는 유사 분자) 형성<small>자가복제 촉매 활성을 가진 서열이 선택적으로 증폭</small></div>
-          <div class="layer" style="background:#38967c;animation-delay:.1s">2 · RNA 촉매로 peptide 합성 → RNA·단백질 공진화<small>peptide가 RNA 복제와 원시 번역 시스템을 보조</small></div>
-          <div class="layer" style="background:#1f6f5c;animation-delay:.2s">3 · DNA 유전체와 ribosome 번역 체계 확립<small>안정한 DNA가 정보 저장을, 단백질이 주 촉매를 분담</small></div>
+          <div class="layer" style="background:#3f3f46">1 · 원시 유기물 → 짧은 RNA(또는 유사 분자) 형성<small>자가복제 촉매 활성을 가진 서열이 선택적으로 증폭</small></div>
+          <div class="layer" style="background:#18181b;animation-delay:.1s">2 · RNA 촉매로 peptide 합성 → RNA·단백질 공진화<small>peptide가 RNA 복제와 원시 번역 시스템을 보조</small></div>
+          <div class="layer" style="background:#0044ff;animation-delay:.2s">3 · DNA 유전체와 ribosome 번역 체계 확립<small>안정한 DNA가 정보 저장을, 단백질이 주 촉매를 분담</small></div>
           <p class="read">전생물적 조건에서 ribonucleotide 자체는 쉽게 안 만들어지므로, 초기엔 RNA 유사 분자에서 출발했을 가능성도 제기돼요.</p>`
       },
       {
@@ -1069,38 +1081,39 @@ window.__BIOCHEM_REGISTER__(1, [
       },
       {
         s: 2,
-        w: "evoTimeline",
         kw: ["진화 타임라인", "진핵세포", "15억 년", "endosymbiosis", "내공생", "mitochondria", "미토콘드리아", "chloroplast", "엽록체"],
         h: `<h2>지구 생명 진화의 주요 이정표</h2>
-          <p>시점을 눌러 각 시대에 어떤 생화학적 전환점이 일어났는지 확인해 보세요.</p>
-          <div class="wpanel" id="c15_tl_box">
-            <div class="wrow">
-              <button class="wbtn on" data-tl="45">45억 년 전</button>
-              <button class="wbtn ghost" data-tl="35">35억 년 전</button>
-              <button class="wbtn ghost" data-tl="25">25억 년 전</button>
-              <button class="wbtn ghost" data-tl="15">15억 년 전</button>
-              <button class="wbtn ghost" data-tl="10">10~5억 년 전</button>
+          <p>45억 년 전 행성 형성부터 다세포 진핵생물 다양화까지, 생화학적 전환점을 시대순으로 따라가 봐요.</p>
+          <div class="wpanel seq-panel" data-seq-label="다음 시대" id="c15_tl_box">
+            <div class="seq-head">
+              <div class="seq-count">01<span>/05</span></div>
+              <div class="seq-nav"></div>
             </div>
-            <div class="wpanel-stack" style="margin-top:8px">
-              <div class="wpanel-state" data-ts="45" aria-hidden="false">
-                <div class="lbl">45~40억 년 전 · 행성과 바다</div>
-                <p style="margin:4px 0 0">지구가 형성되고 대양과 대륙이 자리를 잡았어요. 환원성 대기와 열수분출구에서 비생물적 유기물이 축적됐어요.</p>
+            <div class="wpanel-stack">
+              <div class="wpanel-state seq-item" aria-hidden="false">
+                <div class="seq-title">45~40억 년 전</div>
+                <div class="seq-meta">행성과 바다의 형성</div>
+                <p style="margin:0">지구가 형성되고 대양과 대륙이 자리를 잡았어요. 환원성 대기와 열수분출구에서 비생물적 유기물이 축적됐어요.</p>
               </div>
-              <div class="wpanel-state" data-ts="35" aria-hidden="true">
-                <div class="lbl">35~30억 년 전 · 원시 세포와 광합성</div>
-                <p style="margin:4px 0 0">메탄생성 미생물과 무산소 황세균 광합성이 출현했고, 이어 물을 쪼개 O<sub>2</sub>를 만드는 cyanobacteria가 등장했어요.</p>
+              <div class="wpanel-state seq-item" aria-hidden="true">
+                <div class="seq-title">35~30억 년 전</div>
+                <div class="seq-meta">원시 세포와 광합성의 등장</div>
+                <p style="margin:0">메탄생성 미생물과 무산소 황세균 광합성이 출현했고, 이어 물을 쪼개 O<sub>2</sub>를 만드는 cyanobacteria가 등장했어요.</p>
               </div>
-              <div class="wpanel-state" data-ts="25" aria-hidden="true">
-                <div class="lbl">25억 년 전 · O₂ 대기와 호기성 세균</div>
-                <p style="margin:4px 0 0">대기에 산소가 풍부해지면서 호기성 세균이 출현해 연료를 CO<sub>2</sub>까지 완전 산화하는 고효율 대사를 열었어요.</p>
+              <div class="wpanel-state seq-item" aria-hidden="true">
+                <div class="seq-title">25억 년 전</div>
+                <div class="seq-meta">O₂ 대기와 호기성 세균</div>
+                <p style="margin:0">대기에 산소가 풍부해지면서 호기성 세균이 출현해 연료를 CO<sub>2</sub>까지 완전 산화하는 고효율 대사를 열었어요.</p>
               </div>
-              <div class="wpanel-state" data-ts="15" aria-hidden="true">
-                <div class="lbl">15억 년 전 · 최초 진핵생물</div>
-                <p style="margin:4px 0 0">핵막과 염색체 압축 구조를 갖춘 최초의 진핵 원생생물이 화석 기록에 나타나기 시작했어요.</p>
+              <div class="wpanel-state seq-item" aria-hidden="true">
+                <div class="seq-title">15억 년 전</div>
+                <div class="seq-meta">최초의 진핵생물</div>
+                <p style="margin:0">핵막과 염색체 압축 구조를 갖춘 최초의 진핵 원생생물이 화석 기록에 나타나기 시작했어요.</p>
               </div>
-              <div class="wpanel-state" data-ts="10" aria-hidden="true">
-                <div class="lbl">10~5억 년 전 · 내공생과 다세포 다양화</div>
-                <p style="margin:4px 0 0">mitochondria와 chloroplast 내공생자가 자리 잡은 뒤 적조·녹조류를 거쳐 식물·진균·동물 다세포 생물이 폭발적으로 다양화됐어요.</p>
+              <div class="wpanel-state seq-item" aria-hidden="true">
+                <div class="seq-title">10~5억 년 전</div>
+                <div class="seq-meta">내공생과 다세포 다양화</div>
+                <p style="margin:0">mitochondria와 chloroplast 내공생자가 자리 잡은 뒤 적조·녹조류를 거쳐 식물·진균·동물 다세포 생물이 폭발적으로 다양화됐어요.</p>
               </div>
             </div>
           </div>`
