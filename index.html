@@ -8,13 +8,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="생화학 공부방">
 <meta name="theme-color" id="themeMeta" content="#fafafb">
-<meta name="build" content="20261222191627">
+<meta name="build" content="20261222192008">
 <title>생화학 공부방</title>
-<link rel="manifest" href="./manifest.json?v=20261222191627">
-<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=20261222191627">
-<link rel="icon" type="image/svg+xml" href="./icon.svg?v=20261222191627">
-<link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png?v=20261222191627">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=20261222191627">
+<link rel="manifest" href="./manifest.json?v=20261222192008">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=20261222192008">
+<link rel="icon" type="image/svg+xml" href="./icon.svg?v=20261222192008">
+<link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png?v=20261222192008">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=20261222192008">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -168,6 +168,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-se
 .cardg{pointer-events:none;overflow:hidden;z-index:2;will-change:transform}
 .cardg.edge-next{border-top:1px solid var(--line)}
 .cardg.edge-prev{border-bottom:1px solid var(--line)}
+.no-reveal .rv,.no-reveal .layer,.cardg .rv,.cardg .layer{animation:none!important;opacity:1!important;transform:none!important}
 .cardv .in{max-width:544px;margin:0 auto}
 .cardv svg{width:100%;max-height:var(--svgmax,34vh);display:block;height:auto}
 .enter-r{animation:inR .24s cubic-bezier(.22,1,.36,1)}
@@ -418,7 +419,7 @@ div.done h2{font-size:calc(var(--fs) + 10px);font-weight:900;letter-spacing:-.04
 </div>
 
 <script>
-const BUILD_VER = "20261222191627";
+const BUILD_VER = "20261222192008";
 /* 생화학 공부방 전체 카탈로그 (4개 부, 27개 장) */
 const CATALOG = [
   {
@@ -727,7 +728,7 @@ const CATALOG = [
 
 const CHAPTER_META = {"1":[{"id":"ch01-1","code":"1.1","title":"세포적 기반","sub":"세포 구조, 3영역, 영양 분류, 원핵·진핵, 초분자","cards":15},{"id":"ch01-2","code":"1.2","title":"화학적 기반","sub":"탄소 골격, 작용기, 거대분자, 입체이성질체, 입체특이성","cards":14},{"id":"ch01-3","code":"1.3","title":"물리적 기반","sub":"동적 항정상태, 자유에너지, ATP 짝짓기, 효소, 대사 조절","cards":12},{"id":"ch01-4","code":"1.4","title":"유전적 기반","sub":"DNA 상보적 복제·복구, 선형 서열에서 3차원 단백질로","cards":8},{"id":"ch01-5","code":"1.5","title":"진화적 기반","sub":"돌연변이, 화학적 진화, RNA 세계, 내공생, 상동 유전자","cards":10}]};
 </script>
-<script src="./search_index.js?v=20261222191627"></script>
+<script src="./search_index.js?v=20261222192008"></script>
 <script>
 /* ═════════ 생화학 공부방 엔진 (후보 F · Architectural Editorial) ═════════ */
 const $ = s => document.querySelector(s);
@@ -1327,13 +1328,14 @@ function advanceSeq(dir) {
   return false;
 }
 
-function render(dir) {
+function render(dir, opts) {
+  const noReveal = !!(opts && opts.noReveal), back = dir < 0 || !!(opts && opts.back);
   const box = $("#cardv");
   box.scrollTop = 0;
   box.style.transition = ""; box.style.transform = "";
+  box.classList.toggle("no-reveal", noReveal);
   box.classList.remove("enter-r", "enter-l");
-  void box.offsetWidth;
-  if (dir) box.classList.add(dir > 0 ? "enter-r" : "enter-l");
+  if (dir && !noReveal) { void box.offsetWidth; box.classList.add(dir > 0 ? "enter-r" : "enter-l"); }
   if (mode === "read") {
     const c = L.cards[idx], inSec = L.cards.filter(x => x.s === c.s), k = inSec.indexOf(c);
     const key = [L.id, idx, fsI, box.clientWidth, box.clientHeight].join("|");
@@ -1357,13 +1359,13 @@ function render(dir) {
       if (!sp.length) return;
       const sk = [L.id, idx, pg, bi].join("|");
       let cnt = Math.max(1, sp.filter(x => x.classList.contains("on")).length, stepMem[sk] || 0);
-      if (dir < 0) cnt = sp.length;
+      if (back) cnt = sp.length;
       sp.slice(0, cnt).forEach(x => x.classList.add("on"));
       stepMem[sk] = cnt;
       bx.dataset.sk = sk;
       bx.onclick = e => { if (!e.target.closest("button,a,input,select")) revealStep(); };
     });
-    initSeqPanels(dir);
+    initSeqPanels(back ? -1 : dir);
     setNextLabel();
     fit();
   }
@@ -1407,17 +1409,17 @@ function revealStep() {
 function go(d, anim = true) {
   flushSwipeAnim();
   if (mode !== "read") return;
-  const sd = anim ? d : 0;
+  const sd = anim ? d : 0, opts = anim ? null : { noReveal: true, back: d < 0 };
   if (d > 0 && revealStep()) return;
   if (advanceSeq(d)) return;
-  if (d > 0 && pages && pg < pages.length - 1) { pg++; render(sd); return; }
-  if (d < 0 && pg > 0) { pg--; render(sd); return; }
+  if (d > 0 && pages && pg < pages.length - 1) { pg++; render(sd, opts); return; }
+  if (d < 0 && pg > 0) { pg--; render(sd, opts); return; }
   if (d > 0 && idx === L.cards.length - 1) { finish(anim); return; }
   const n = idx + d;
   if (n < 0 || n >= L.cards.length) return;
   idx = n; pg = 0;
   if (d < 0) wantLast = true;
-  render(sd);
+  render(sd, opts);
 }
 
 function nextStreakPreview() {
@@ -1446,6 +1448,7 @@ function buildDoneHtml(streakVal, animCls) {
 }
 function finish(anim = true) {
   mode = "done";
+  $("#cardv").classList.toggle("no-reveal", !anim);
   st.set("done_" + L.id, true);
   st.set("pos_" + L.id, 0);
   touchStreak();
@@ -1645,18 +1648,7 @@ function finishBioDrag(allowCommit) {
       else {
         idx = nb.idx; pg = nb.pg; wantLast = false;
         pages = nb.pages; pagesKey = [L.id, idx, fsI, cardvEl.clientWidth, cardvEl.clientHeight].join("|");
-        render(0);
-        if (dir < 0) {
-          document.querySelectorAll("#cardIn .steps").forEach(bx => {
-            const sp = [...bx.querySelectorAll(".stp")]; sp.forEach(x => x.classList.add("on"));
-            if (bx.dataset.sk) stepMem[bx.dataset.sk] = sp.length;
-          });
-          document.querySelectorAll("#cardIn .seq-panel").forEach(panel => {
-            const items = [...panel.querySelectorAll(".seq-item")];
-            if (items.length) setSeqIndex(panel, items.length - 1);
-          });
-          setNextLabel();
-        }
+        render(0, { noReveal: true, back: dir < 0 });
       }
     }
     clearGhost();
