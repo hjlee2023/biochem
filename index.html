@@ -8,13 +8,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="생화학 공부방">
 <meta name="theme-color" id="themeMeta" content="#fafafb">
-<meta name="build" content="20261222190023">
+<meta name="build" content="20261222191627">
 <title>생화학 공부방</title>
-<link rel="manifest" href="./manifest.json?v=20261222190023">
-<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=20261222190023">
-<link rel="icon" type="image/svg+xml" href="./icon.svg?v=20261222190023">
-<link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png?v=20261222190023">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=20261222190023">
+<link rel="manifest" href="./manifest.json?v=20261222191627">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=20261222191627">
+<link rel="icon" type="image/svg+xml" href="./icon.svg?v=20261222191627">
+<link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png?v=20261222191627">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=20261222191627">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +54,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;line-height:1.68;word-break:keep-all;overflow-wrap:break-word}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .hidden{display:none!important}
@@ -201,8 +201,12 @@ button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-se
 .lbl{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.04em;margin-bottom:4px;text-transform:uppercase}
 
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
-.two .box{margin:0}
-@media (max-width:480px){.two:not(.keep){grid-template-columns:1fr}}
+.two .box{margin:0;min-width:0}
+@media (max-width:480px){
+  .two:not(.keep){grid-template-columns:1fr}
+  .two.keep{gap:8px}
+  .two.keep .box{padding:11px 11px}
+}
 .two .box p{font-size:calc(var(--fs) - 1.5px);margin:0}
 
 .eq{border-top:2px solid var(--line-strong);border-bottom:2px solid var(--line-strong);background:var(--surf);padding:12px 10px;margin:0 0 12px;text-align:center;font-family:Georgia,serif;font-size:calc(var(--fs) + 1.5px);font-weight:700}
@@ -215,8 +219,36 @@ button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-se
 .cover .kw span{font-family:var(--mono);background:var(--surf);border:1px solid var(--line);padding:4px 9px;font-size:12px;font-weight:700}
 
 table.t{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:calc(var(--fs) - 1.5px);border-top:2px solid var(--line-strong)}
-table.t td,table.t th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-table.t th{font-family:var(--mono);font-size:11px;color:var(--sub);font-weight:700;text-transform:uppercase;border-bottom:1.5px solid var(--line-strong)}
+table.t td,table.t th{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:break-word}
+table.t td:first-child,table.t th:first-child{padding-left:0}
+table.t td:last-child,table.t th:last-child{padding-right:0}
+table.t th{font-family:var(--mono);font-size:11px;color:var(--sub);font-weight:700;text-transform:uppercase;border-bottom:1.5px solid var(--line-strong);overflow-wrap:normal}
+table.t.t-compact th:not(:first-child),table.t.t-compact td:not(:first-child){white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+table.t .t-br{display:block}
+@media (min-width:540px){
+  table.t.t-cols-2 th:first-child,table.t.t-cols-2 td:first-child{width:32%}
+}
+@media (max-width:539px){
+  table.t.t-compact{font-size:calc(var(--fs) - 2.5px)}
+  table.t.t-compact th{font-size:10.5px}
+  table.t.t-compact th,table.t.t-compact td{padding:7px 4px}
+  table.t.t-compact th:first-child,table.t.t-compact td:first-child{padding-left:0}
+  table.t.t-compact th:last-child,table.t.t-compact td:last-child{padding-right:0}
+  table.t.t-stack,table.t.t-stack tbody{display:block;width:100%}
+  table.t.t-stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  table.t.t-stack tr.t-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1.5px solid var(--line-strong)}
+  table.t.t-stack tr.t-head th{display:block;padding:0;border:0;white-space:nowrap}
+  table.t.t-stack.t-cols-n tr.t-head{display:none}
+  table.t.t-stack td{display:block;padding:0;border:0;width:100%}
+  table.t.t-stack td:first-child{font-weight:800;font-size:var(--fs);line-height:1.38;color:var(--ink);margin-bottom:4px}
+  table.t.t-stack td:first-child .t-br{display:inline}
+  table.t.t-stack td:first-child .t-br::before{content:" "}
+  table.t.t-stack td:not(:first-child){font-size:calc(var(--fs) - 1px);line-height:1.6}
+  table.t.t-stack.t-cols-n td:not(:first-child){margin-top:3px}
+  table.t.t-stack.t-cols-n td:not(:first-child)::before{content:attr(data-th);display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--brand);margin-right:7px;letter-spacing:.02em;text-transform:uppercase}
+  table.t.t-stack.t-cols-n td:not(:first-child) .t-br{display:inline}
+  table.t.t-stack.t-cols-n td:not(:first-child) .t-br::before{content:" · ";color:var(--sub)}
+}
 
 /* ── 분자 구조식 및 다이어그램 ── */
 .mol-wrap{background:var(--card);border-top:2px solid var(--line-strong);border-bottom:1px solid var(--line);padding:10px 8px;margin:0 0 12px;text-align:center}
@@ -386,7 +418,7 @@ div.done h2{font-size:calc(var(--fs) + 10px);font-weight:900;letter-spacing:-.04
 </div>
 
 <script>
-const BUILD_VER = "20261222190023";
+const BUILD_VER = "20261222191627";
 /* 생화학 공부방 전체 카탈로그 (4개 부, 27개 장) */
 const CATALOG = [
   {
@@ -695,7 +727,7 @@ const CATALOG = [
 
 const CHAPTER_META = {"1":[{"id":"ch01-1","code":"1.1","title":"세포적 기반","sub":"세포 구조, 3영역, 영양 분류, 원핵·진핵, 초분자","cards":15},{"id":"ch01-2","code":"1.2","title":"화학적 기반","sub":"탄소 골격, 작용기, 거대분자, 입체이성질체, 입체특이성","cards":14},{"id":"ch01-3","code":"1.3","title":"물리적 기반","sub":"동적 항정상태, 자유에너지, ATP 짝짓기, 효소, 대사 조절","cards":12},{"id":"ch01-4","code":"1.4","title":"유전적 기반","sub":"DNA 상보적 복제·복구, 선형 서열에서 3차원 단백질로","cards":8},{"id":"ch01-5","code":"1.5","title":"진화적 기반","sub":"돌연변이, 화학적 진화, RNA 세계, 내공생, 상동 유전자","cards":10}]};
 </script>
-<script src="./search_index.js?v=20261222190023"></script>
+<script src="./search_index.js?v=20261222191627"></script>
 <script>
 /* ═════════ 생화학 공부방 엔진 (후보 F · Architectural Editorial) ═════════ */
 const $ = s => document.querySelector(s);
@@ -1057,12 +1089,89 @@ function availH() {
   const b = $("#cardv"), cs = getComputedStyle(b);
   return b.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 4;
 }
+function insertWbr(root) {
+  const nodes = [];
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const p = n.parentElement;
+    if (!p || p.closest("svg,script,style,code,pre")) continue;
+    const s = n.nodeValue || "";
+    if (/[A-Za-z0-9]\(|·\S/.test(s)) nodes.push(n);
+  }
+  const re = /([A-Za-z0-9])(\()|(·)(\S)/g;
+  nodes.forEach(tn => {
+    const s = tn.nodeValue;
+    const frag = document.createDocumentFragment();
+    let last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(s))) {
+      if (m[1]) {
+        frag.appendChild(document.createTextNode(s.slice(last, m.index + 1)));
+        frag.appendChild(document.createElement("wbr"));
+        frag.appendChild(document.createTextNode("("));
+      } else {
+        frag.appendChild(document.createTextNode(s.slice(last, m.index + 1)));
+        frag.appendChild(document.createElement("wbr"));
+        frag.appendChild(document.createTextNode(m[4]));
+      }
+      last = m.index + m[0].length;
+    }
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    tn.parentNode.replaceChild(frag, tn);
+  });
+}
+function enhanceTables(root) {
+  root.querySelectorAll("table.t").forEach(tb => {
+    const rows = [...tb.rows];
+    if (!rows.length) return;
+    const hasHead = !!rows[0].querySelector("th");
+    const headers = hasHead ? [...rows[0].cells].map(c => (c.textContent || "").trim()) : [];
+    if (hasHead) rows[0].classList.add("t-head");
+    const bodyRows = hasHead ? rows.slice(1) : rows;
+    const cols = Math.max(headers.length, ...bodyRows.map(r => r.cells.length), 0);
+    if (cols < 2) return;
+    bodyRows.forEach(r => {
+      [...r.cells].forEach((td, j) => {
+        if (headers[j] && !td.getAttribute("data-th")) td.setAttribute("data-th", headers[j]);
+        td.querySelectorAll("br").forEach(br => {
+          const sp = document.createElement("span");
+          sp.className = "t-br";
+          sp.setAttribute("aria-hidden", "true");
+          br.replaceWith(sp);
+        });
+      });
+    });
+    if (tb.classList.contains("keep")) {
+      tb.classList.add("t-compact");
+      return;
+    }
+    const maxLen = j => bodyRows.reduce((mx, r) => Math.max(mx, r.cells[j] ? (r.cells[j].textContent || "").trim().length : 0), 0);
+    let useStack = tb.classList.contains("stack");
+    if (!useStack) {
+      if (cols === 2) {
+        useStack = maxLen(0) >= 12 || maxLen(1) >= 24;
+      } else {
+        let restMax = 0;
+        for (let j = 1; j < cols; j++) restMax = Math.max(restMax, maxLen(j));
+        useStack = restMax > 14;
+      }
+    }
+    if (useStack) {
+      tb.classList.add("t-stack", cols === 2 ? "t-cols-2" : "t-cols-n");
+    } else {
+      tb.classList.add("t-compact");
+    }
+  });
+}
 function paginate(c) {
   const box = $("#cardv"), A = availH();
   const m = document.createElement("div");
   m.className = "in";
   m.style.cssText = `position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:${$("#cardIn").getBoundingClientRect().width}px`;
   m.innerHTML = (c.cover ? "" : tagHtml(c)) + c.h;
+  enhanceTables(m);
+  insertWbr(m);
   box.appendChild(m);
   if (c.w && L.widgets && L.widgets[c.w]) { try { L.widgets[c.w](m); } catch (e) {} }
   const ww = el => !!(el.id || el.matches(".wrow,svg,.steps,.wpanel,.mol-wrap,.mol-grid,.diagram") || el.querySelector("[id],.stpbtn,svg,.wpanel"));
@@ -1087,11 +1196,11 @@ function paginate(c) {
       const cs = getComputedStyle(el);
       const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth) + parseFloat(cs.marginBottom);
       const contentBottom = el.getBoundingClientRect().bottom - mTop - parseFloat(cs.paddingBottom) - parseFloat(cs.borderBottomWidth);
-      let kids = el.tagName === "TABLE" ? [...el.rows] : [...el.children], head = "";
-      if (el.tagName === "TABLE" && kids[0].querySelector("th")) { head = kids[0].outerHTML; kids = kids.slice(1); }
+      let kids = el.tagName === "TABLE" ? [...el.rows] : [...el.children], head = "", headH = 0;
+      if (el.tagName === "TABLE" && kids[0].querySelector("th")) { headH = kids[0].offsetHeight || 0; head = kids[0].outerHTML; kids = kids.slice(1); }
       const tag = el.tagName.toLowerCase(), k = ++key;
       const attrs = [...el.attributes].filter(a => a.name !== "start").map(a => ` ${a.name}="${a.value.replace(/"/g, "&quot;")}"`).join("");
-      const w = { key: k, pad: pad + (head ? 34 : 0), open: j => `<${tag}${attrs}${tag === "ol" ? ` start="${j + 1}"` : ""}>${head}`, close: `</${tag}>` };
+      const w = { key: k, pad: pad + headH, open: j => `<${tag}${attrs}${tag === "ol" ? ` start="${j + 1}"` : ""}>${head}`, close: `</${tag}>` };
       kids.forEach((ch, j) => explode(ch, chain.concat([Object.assign({ j }, w)]), kids[j + 1] ? top(kids[j + 1]) : contentBottom));
       return;
     }
