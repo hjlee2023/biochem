@@ -86,11 +86,11 @@ window.__BIOCHEM_REGISTER__(1, [
               <label><span>구형 세포 반지름 r</span><span id="c11_sv_r">2 μm</span></label>
               <input id="c11_sv_in" type="range" min="1" max="50" value="2">
             </div>
-            <svg viewBox="0 0 320 96" aria-label="세포 크기와 표면적 대 부피 비">
-              <circle id="c11_sv_cir" cx="62" cy="48" r="10" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="2.5"/>
-              <text x="128" y="28" fill="var(--sub)" font-size="12" font-weight="700">표면적 / 부피 (3/r)</text>
-              <text id="c11_sv_val" x="128" y="54" fill="var(--brand)" font-size="22" font-weight="900">1.50 μm⁻¹</text>
-              <text id="c11_sv_msg" x="128" y="78" fill="var(--ink)" font-size="12.5">확산 공급이 충분한 세균 규모</text>
+            <svg viewBox="0 0 370 104" aria-label="세포 크기와 표면적 대 부피 비">
+              <circle id="c11_sv_cir" cx="56" cy="52" r="10" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="2.5"/>
+              <text x="118" y="25" fill="var(--sub)" font-size="12" font-weight="700">표면적 / 부피 (3/r)</text>
+              <text id="c11_sv_val" x="118" y="59" fill="var(--brand)" font-size="22" font-weight="900">1.50 μm⁻¹</text>
+              <text id="c11_sv_msg" x="118" y="86" fill="var(--ink)" font-size="12">확산 공급이 넉넉한 세균 규모</text>
             </svg>
           </div>
           <p class="read">그래서 큰 동물세포는 주름진 표면(HeLa 세포)이나 긴 가지(신경세포)를 만들어 표면적 대 부피 비를 키워요.</p>`
@@ -101,20 +101,20 @@ window.__BIOCHEM_REGISTER__(1, [
         h: `<h2>생명체는 3가지 domain(영역)으로 나뉘어요</h2>
           <p>ribosomal RNA 염기서열 유사성을 비교해 만든 <b>phylogenetic tree(계통수)</b>에 따르면, 모든 생명체는 공통 조상에서 갈라진 세 domain 중 하나에 속해요.</p>
           <div class="diagram">
-            <svg viewBox="0 0 340 130" aria-label="생명체 3영역 계통수">
-              <line x1="170" y1="114" x2="170" y2="86" stroke="var(--sub)" stroke-width="2.5"/>
-              <line x1="170" y1="86" x2="66" y2="38" stroke="var(--brand)" stroke-width="2.5"/>
-              <line x1="170" y1="86" x2="218" y2="62" stroke="var(--brand)" stroke-width="2.5"/>
-              <line x1="218" y1="62" x2="172" y2="34" stroke="var(--gold)" stroke-width="2.5"/>
-              <line x1="218" y1="62" x2="274" y2="34" stroke="var(--pharm)" stroke-width="2.5"/>
-              <circle cx="170" cy="114" r="4.5" fill="var(--ink)"/>
-              <text x="170" y="127" text-anchor="middle" fill="var(--sub)" font-size="11" font-weight="700">최종 공통 조상</text>
-              <rect x="14" y="10" width="104" height="28" rx="8" fill="var(--brand-soft)" stroke="var(--brand)"/>
-              <text x="66" y="28" text-anchor="middle" fill="var(--brand)" font-size="12" font-weight="700">Bacteria (세균)</text>
-              <rect x="124" y="10" width="96" height="26" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
-              <text x="172" y="27" text-anchor="middle" fill="var(--gold)" font-size="12" font-weight="700">Archaea (고세균)</text>
-              <rect x="226" y="10" width="102" height="26" rx="8" fill="var(--pharm-soft)" stroke="var(--pharm)"/>
-              <text x="277" y="27" text-anchor="middle" fill="var(--pharm)" font-size="12" font-weight="700">Eukarya (진핵)</text>
+            <svg viewBox="0 0 372 140" aria-label="생명체 3영역 계통수">
+              <line x1="186" y1="112" x2="186" y2="86" stroke="var(--sub)" stroke-width="2.5"/>
+              <line x1="186" y1="86" x2="64" y2="38" stroke="var(--brand)" stroke-width="2.5"/>
+              <line x1="186" y1="86" x2="247" y2="62" stroke="var(--brand)" stroke-width="2.5"/>
+              <line x1="247" y1="62" x2="186" y2="38" stroke="var(--gold)" stroke-width="2.5"/>
+              <line x1="247" y1="62" x2="308" y2="38" stroke="var(--pharm)" stroke-width="2.5"/>
+              <circle cx="186" cy="112" r="4.5" fill="var(--ink)"/>
+              <text x="186" y="134" text-anchor="middle" fill="var(--sub)" font-size="11" font-weight="700">최종 공통 조상</text>
+              <rect x="8" y="10" width="112" height="28" rx="6" fill="var(--brand-soft)" stroke="var(--brand)"/>
+              <text x="64" y="28" text-anchor="middle" fill="var(--brand)" font-size="11.5" font-weight="700">Bacteria (세균)</text>
+              <rect x="130" y="10" width="112" height="28" rx="6" fill="var(--gold-soft)" stroke="var(--gold)"/>
+              <text x="186" y="28" text-anchor="middle" fill="var(--gold)" font-size="11.5" font-weight="700">Archaea (고세균)</text>
+              <rect x="252" y="10" width="112" height="28" rx="6" fill="var(--pharm-soft)" stroke="var(--pharm)"/>
+              <text x="308" y="28" text-anchor="middle" fill="var(--pharm)" font-size="11.5" font-weight="700">Eukarya (진핵)</text>
             </svg>
           </div>
           <div class="box brand">
@@ -508,17 +508,17 @@ window.__BIOCHEM_REGISTER__(1, [
               <label><span>C–C 뒤틀림 각도</span><span id="c12_eth_ang">60° (staggered · 최저 에너지)</span></label>
               <input id="c12_eth_in" type="range" min="0" max="360" step="10" value="60">
             </div>
-            <svg viewBox="0 0 320 112" aria-label="에탄 회전 위치에너지 곡선">
-              <line x1="28" y1="90" x2="302" y2="90" stroke="var(--sub)" stroke-width="1.2"/>
-              <line x1="28" y1="16" x2="28" y2="90" stroke="var(--sub)" stroke-width="1.2"/>
+            <svg viewBox="0 0 330 114" aria-label="에탄 회전 위치에너지 곡선">
+              <line x1="36" y1="90" x2="310" y2="90" stroke="var(--sub)" stroke-width="1.2"/>
+              <line x1="36" y1="16" x2="36" y2="90" stroke="var(--sub)" stroke-width="1.2"/>
               <path id="c12_eth_path" fill="none" stroke="var(--brand)" stroke-width="2.5"/>
-              <circle id="c12_eth_dot" cx="73" cy="84" r="6" fill="var(--bad)"/>
-              <text x="6" y="25" fill="var(--sub)" font-size="10">12.1</text>
-              <text x="14" y="88" fill="var(--sub)" font-size="10">0</text>
-              <text x="28" y="104" fill="var(--sub)" font-size="10">0°</text>
-              <text x="115" y="104" fill="var(--sub)" font-size="10">120°</text>
-              <text x="206" y="104" fill="var(--sub)" font-size="10">240°</text>
-              <text x="286" y="104" fill="var(--sub)" font-size="10">360°</text>
+              <circle id="c12_eth_dot" cx="80" cy="84" r="6" fill="var(--bad)"/>
+              <text x="25" y="25" text-anchor="end" fill="var(--sub)" font-size="10">12.1</text>
+              <text x="25" y="88" text-anchor="end" fill="var(--sub)" font-size="10">0</text>
+              <text x="36" y="106" text-anchor="middle" fill="var(--sub)" font-size="10">0°</text>
+              <text x="125" y="106" text-anchor="middle" fill="var(--sub)" font-size="10">120°</text>
+              <text x="213" y="106" text-anchor="middle" fill="var(--sub)" font-size="10">240°</text>
+              <text x="302" y="106" text-anchor="middle" fill="var(--sub)" font-size="10">360°</text>
             </svg>
           </div>
           <p class="read"><b>eclipsed(가림형)</b>와 <b>staggered(엇갈림형)</b> 사이 장벽(12.1 kJ/mol)이 작아 1초에 수백만 번 전환되므로 따로 분리할 수 없어요. 단, 크거나 하전된 치환기가 붙으면 안정한 conformation이 한정돼요.</p>`
@@ -570,7 +570,7 @@ window.__BIOCHEM_REGISTER__(1, [
         for (let a = 0; a <= 360; a += 5) {
           const rad = a * Math.PI / 180;
           const e = 6.05 * (1 + Math.cos(3 * rad));
-          const x = 28 + (a / 360) * 270;
+          const x = 36 + (a / 360) * 266;
           const y = 84 - (e / 12.1) * 62;
           d += (a === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1);
         }
@@ -579,7 +579,7 @@ window.__BIOCHEM_REGISTER__(1, [
           const a = Number(inp.value);
           const rad = a * Math.PI / 180;
           const e = 6.05 * (1 + Math.cos(3 * rad));
-          const x = 28 + (a / 360) * 270;
+          const x = 36 + (a / 360) * 266;
           const y = 84 - (e / 12.1) * 62;
           dot.setAttribute("cx", x.toFixed(1));
           dot.setAttribute("cy", y.toFixed(1));
@@ -735,16 +735,16 @@ window.__BIOCHEM_REGISTER__(1, [
               <div class="seq-count">01<span>/02</span></div>
               <div class="seq-nav"></div>
             </div>
-            <svg viewBox="0 0 320 124" aria-label="효소 촉매와 활성화 에너지 곡선">
-              <line x1="26" y1="108" x2="306" y2="108" stroke="var(--sub)" stroke-width="1.2"/>
-              <line x1="26" y1="12" x2="26" y2="108" stroke="var(--sub)" stroke-width="1.2"/>
-              <path d="M 36,60 L 80,60 C 115,60 128,16 160,16 C 192,16 208,90 242,90 L 296,90" fill="none" stroke="var(--sub)" stroke-width="2.2" stroke-dasharray="5 3"/>
-              <path id="c13_cat_path" d="M 36,60 L 80,60 C 115,60 132,42 160,42 C 188,42 208,90 242,90 L 296,90" fill="none" stroke="var(--brand)" stroke-width="3" style="opacity:0.08;transition:opacity .3s"/>
-              <line x1="268" y1="60" x2="268" y2="90" stroke="var(--gold)" stroke-width="2"/>
-              <text x="274" y="79" fill="var(--gold)" font-size="11.5" font-weight="700">ΔG 불변</text>
-              <text x="42" y="53" fill="var(--ink)" font-size="11" font-weight="700">반응물 A</text>
-              <text x="242" y="103" fill="var(--ink)" font-size="11" font-weight="700">생성물 B</text>
-              <text id="c13_ez_lbl" x="160" y="34" text-anchor="middle" fill="var(--sub)" font-size="11.5" font-weight="700">비촉매 경로: 높은 활성화 장벽 (매우 느림)</text>
+            <svg viewBox="0 0 330 144" aria-label="효소 촉매와 활성화 에너지 곡선">
+              <text id="c13_ez_lbl" x="165" y="18" text-anchor="middle" fill="var(--sub)" font-size="11.5" font-weight="700">비촉매 경로: 높은 활성화 장벽 (매우 느림)</text>
+              <line x1="26" y1="128" x2="318" y2="128" stroke="var(--sub)" stroke-width="1.2"/>
+              <line x1="26" y1="30" x2="26" y2="128" stroke="var(--sub)" stroke-width="1.2"/>
+              <path d="M 36,78 L 80,78 C 115,78 128,34 160,34 C 192,34 208,108 242,108 L 296,108" fill="none" stroke="var(--sub)" stroke-width="2.2" stroke-dasharray="5 3"/>
+              <path id="c13_cat_path" d="M 36,78 L 80,78 C 115,78 132,60 160,60 C 188,60 208,108 242,108 L 296,108" fill="none" stroke="var(--brand)" stroke-width="3" style="opacity:0.08;transition:opacity .3s"/>
+              <line x1="266" y1="78" x2="266" y2="108" stroke="var(--gold)" stroke-width="2"/>
+              <text x="273" y="97" fill="var(--gold)" font-size="11" font-weight="700">ΔG 불변</text>
+              <text x="38" y="71" fill="var(--ink)" font-size="11" font-weight="700">반응물 A</text>
+              <text x="240" y="122" fill="var(--ink)" font-size="11" font-weight="700">생성물 B</text>
             </svg>
             <div class="wpanel-stack" style="margin-top:6px">
               <div class="wpanel-state seq-item" aria-hidden="false">
@@ -762,23 +762,23 @@ window.__BIOCHEM_REGISTER__(1, [
         h: `<h2>catabolism과 anabolism이 ATP·NAD(P)H로 이어진 대사 그물망</h2>
           <p>세포 속 효소 반응은 앞 반응의 생성물이 다음 반응의 기질이 되는 <b>pathway(대사경로)</b>로 조직돼요. 이 경로들이 얽힌 전체가 <span class="hl">metabolism(대사)</span>이에요.</p>
           <div class="diagram">
-            <svg viewBox="0 0 330 124" aria-label="이화 대사와 동화 대사의 에너지 순환">
-              <rect x="10" y="14" width="102" height="96" rx="10" fill="var(--bad-soft)" stroke="var(--bad)"/>
-              <text x="61" y="38" text-anchor="middle" fill="var(--bad)" font-size="12.5" font-weight="700">Catabolism (이화)</text>
-              <text x="61" y="58" text-anchor="middle" fill="var(--ink)" font-size="11">영양소·저장 연료</text>
-              <text x="61" y="74" text-anchor="middle" fill="var(--sub)" font-size="11">ΔG &lt; 0</text>
-              <text x="61" y="94" text-anchor="middle" fill="var(--ink)" font-size="11">→ CO₂, NH₃, H₂O</text>
-              <rect x="218" y="14" width="102" height="96" rx="10" fill="var(--brand-soft)" stroke="var(--brand)"/>
-              <text x="269" y="38" text-anchor="middle" fill="var(--brand)" font-size="12.5" font-weight="700">Anabolism (동화)</text>
-              <text x="269" y="58" text-anchor="middle" fill="var(--ink)" font-size="11">단순 전구체</text>
-              <text x="269" y="74" text-anchor="middle" fill="var(--sub)" font-size="11">ΔG &gt; 0</text>
-              <text x="269" y="94" text-anchor="middle" fill="var(--ink)" font-size="11">→ 단백질·핵산·일</text>
-              <path d="M 116,42 L 212,42" stroke="var(--brand)" stroke-width="2.5"/>
-              <polygon points="214,42 206,37 206,47" fill="var(--brand)"/>
-              <text x="164" y="34" text-anchor="middle" fill="var(--brand)" font-size="11.5" font-weight="700">ATP · NAD(P)H</text>
-              <path d="M 214,82 L 118,82" stroke="var(--sub)" stroke-width="2"/>
-              <polygon points="116,82 124,77 124,87" fill="var(--sub)"/>
-              <text x="164" y="100" text-anchor="middle" fill="var(--sub)" font-size="11">ADP · NAD(P)⁺</text>
+            <svg viewBox="0 0 374 128" aria-label="이화 대사와 동화 대사의 에너지 순환">
+              <rect x="8" y="14" width="124" height="100" rx="8" fill="var(--bad-soft)" stroke="var(--bad)"/>
+              <text x="70" y="38" text-anchor="middle" fill="var(--bad)" font-size="11.5" font-weight="700">Catabolism (이화)</text>
+              <text x="70" y="59" text-anchor="middle" fill="var(--ink)" font-size="11">영양소·저장 연료</text>
+              <text x="70" y="77" text-anchor="middle" fill="var(--sub)" font-size="11">ΔG &lt; 0</text>
+              <text x="70" y="98" text-anchor="middle" fill="var(--ink)" font-size="11">→ CO₂, NH₃, H₂O</text>
+              <rect x="242" y="14" width="124" height="100" rx="8" fill="var(--brand-soft)" stroke="var(--brand)"/>
+              <text x="304" y="38" text-anchor="middle" fill="var(--brand)" font-size="11.5" font-weight="700">Anabolism (동화)</text>
+              <text x="304" y="59" text-anchor="middle" fill="var(--ink)" font-size="11">단순 전구체</text>
+              <text x="304" y="77" text-anchor="middle" fill="var(--sub)" font-size="11">ΔG &gt; 0</text>
+              <text x="304" y="98" text-anchor="middle" fill="var(--ink)" font-size="11">→ 단백질·핵산·일</text>
+              <path d="M 138,44 L 232,44" stroke="var(--brand)" stroke-width="2.5"/>
+              <polygon points="236,44 228,39 228,49" fill="var(--brand)"/>
+              <text x="187" y="34" text-anchor="middle" fill="var(--brand)" font-size="11" font-weight="700">ATP · NAD(P)H</text>
+              <path d="M 236,84 L 142,84" stroke="var(--sub)" stroke-width="2"/>
+              <polygon points="138,84 146,79 146,89" fill="var(--sub)"/>
+              <text x="187" y="102" text-anchor="middle" fill="var(--sub)" font-size="11">ADP · NAD(P)⁺</text>
             </svg>
           </div>
           <p class="read">catabolism에서 만든 ATP와 환원형 전자운반체(NADH, NADPH)가 anabolism의 에너지와 환원력을 공급하고, 소모된 ADP와 NAD(P)⁺는 다시 catabolism으로 돌아가요.</p>`
@@ -1129,22 +1129,22 @@ window.__BIOCHEM_REGISTER__(1, [
             <li><b>endosymbiotic association(내공생 연합)</b>: 무산소 진핵 조상이 <b>호기성 세균</b>을 영입해 <b>mitochondria</b>를 얻고, 그중 일부가 <b>광합성 cyanobacteria</b>를 추가 영입해 <b>chloroplast</b>를 얻었어요.</li>
           </ol>
           <div class="diagram">
-            <svg viewBox="0 0 330 82" aria-label="내공생 진화 경로">
-              <rect x="6" y="18" width="90" height="46" rx="8" fill="var(--chip)" stroke="var(--line)"/>
-              <text x="51" y="38" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">무산소 진핵 조상</text>
-              <text x="51" y="53" text-anchor="middle" fill="var(--sub)" font-size="10">비효율적 발효</text>
-              <path d="M 98,41 L 122,41" stroke="var(--brand)" stroke-width="2"/>
-              <polygon points="124,41 117,37 117,45" fill="var(--brand)"/>
-              <text x="111" y="30" text-anchor="middle" fill="var(--brand)" font-size="9.5" font-weight="700">+호기세균</text>
-              <rect x="126" y="18" width="90" height="46" rx="8" fill="var(--brand-soft)" stroke="var(--brand)"/>
-              <text x="171" y="38" text-anchor="middle" fill="var(--brand)" font-size="11" font-weight="700">호기성 진핵생물</text>
-              <text x="171" y="53" text-anchor="middle" fill="var(--ink)" font-size="10">mitochondria</text>
-              <path d="M 218,41 L 242,41" stroke="var(--ok)" stroke-width="2"/>
-              <polygon points="244,41 237,37 237,45" fill="var(--ok)"/>
-              <text x="231" y="30" text-anchor="middle" fill="var(--ok)" font-size="9.5" font-weight="700">+남세균</text>
-              <rect x="246" y="18" width="78" height="46" rx="8" fill="var(--ok-soft)" stroke="var(--ok)"/>
-              <text x="285" y="38" text-anchor="middle" fill="var(--ok)" font-size="11" font-weight="700">광합성 진핵</text>
-              <text x="285" y="53" text-anchor="middle" fill="var(--ink)" font-size="10">+ chloroplast</text>
+            <svg viewBox="0 0 404 92" aria-label="내공생 진화 경로">
+              <rect x="6" y="22" width="102" height="48" rx="8" fill="var(--surf)" stroke="var(--sub)"/>
+              <text x="57" y="42" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">무산소 진핵 조상</text>
+              <text x="57" y="59" text-anchor="middle" fill="var(--sub)" font-size="10">비효율적 발효</text>
+              <path d="M 114,46 L 154,46" stroke="var(--brand)" stroke-width="2"/>
+              <polygon points="159,46 152,42 152,50" fill="var(--brand)"/>
+              <text x="136" y="36" text-anchor="middle" fill="var(--brand)" font-size="9.5" font-weight="700">+호기세균</text>
+              <rect x="164" y="22" width="102" height="48" rx="8" fill="var(--brand-soft)" stroke="var(--brand)"/>
+              <text x="215" y="42" text-anchor="middle" fill="var(--brand)" font-size="11" font-weight="700">호기성 진핵생물</text>
+              <text x="215" y="59" text-anchor="middle" fill="var(--ink)" font-size="10">mitochondria</text>
+              <path d="M 272,46 L 302,46" stroke="var(--ok)" stroke-width="2"/>
+              <polygon points="307,46 300,42 300,50" fill="var(--ok)"/>
+              <text x="289" y="36" text-anchor="middle" fill="var(--ok)" font-size="9.5" font-weight="700">+남세균</text>
+              <rect x="312" y="22" width="86" height="48" rx="8" fill="var(--ok-soft)" stroke="var(--ok)"/>
+              <text x="355" y="42" text-anchor="middle" fill="var(--ok)" font-size="11" font-weight="700">광합성 진핵</text>
+              <text x="355" y="59" text-anchor="middle" fill="var(--ink)" font-size="10">+ chloroplast</text>
             </svg>
           </div>`
       },
