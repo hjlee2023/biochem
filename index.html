@@ -1,0 +1,1381 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="생화학 공부방">
+<meta name="theme-color" id="themeMeta" content="#fbfaf7">
+<meta name="build" content="20261222180616">
+<title>생화학 공부방</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f6f5c'/%3E%3Cpolygon points='32,12 49,22 49,42 32,52 15,42 15,22' fill='none' stroke='%23fbfaf7' stroke-width='4.5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23fbfaf7'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --card:#ffffff; --ink:#1f1c18; --sub:#5f584f; --line:#e5e0d6;
+  --brand:#1f6f5c; --brand-soft:#e6f2ee; --on-brand:#ffffff;
+  --serif:"Hahmlet",Georgia,serif;
+  --ok:#1f7a56; --ok-soft:#e3f3ec;
+  --bad:#b8441c; --bad-soft:#fdeee5;
+  --gold:#9e6816; --gold-soft:#fbf1df;
+  --pharm:#3a5683; --pharm-soft:#eaf0f8;
+  --chip:#efebe4; --fs:16.5px;
+}
+:root[data-theme="dark"]{
+  --bg:#181a18; --card:#212421; --ink:#f0eee8; --sub:#a7afa7; --line:#343a34;
+  --brand:#63c4a7; --brand-soft:#1b312a; --on-brand:#0f1d18;
+  --ok:#63c4a7; --ok-soft:#173127;
+  --bad:#f08a5d; --bad-soft:#3a1f14;
+  --gold:#e3b154; --gold-soft:#332813;
+  --pharm:#8eb2e5; --pharm-soft:#1f2b3d;
+  --chip:#2a2e2a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#181a18; --card:#212421; --ink:#f0eee8; --sub:#a7afa7; --line:#343a34;
+    --brand:#63c4a7; --brand-soft:#1b312a; --on-brand:#0f1d18;
+    --ok:#63c4a7; --ok-soft:#173127;
+    --bad:#f08a5d; --bad-soft:#3a1f14;
+    --gold:#e3b154; --gold-soft:#332813;
+    --pharm:#8eb2e5; --pharm-soft:#1f2b3d;
+    --chip:#2a2e2a;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.hidden{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 32px}
+
+/* ── 상단 바 및 홈 헤더 ── */
+.vbar{display:flex;align-items:center;justify-content:space-between;height:52px;border-bottom:1px solid var(--line);margin:0 0 6px}
+.vbar .brand-label{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.vbar .tools{display:flex;align-items:center;gap:6px}
+.tbtn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:600;color:var(--sub);line-height:1.3}
+.tbtn:active{background:var(--chip)}
+.streak-pill{display:inline-flex;align-items:center;gap:4px;background:var(--brand-soft);color:var(--brand);border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:700}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 12px;gap:10px}
+.ttl{display:flex;align-items:center;gap:4px;min-width:0}
+.ib{background:none;border:0;padding:6px 8px;border-radius:10px;color:var(--sub);font-size:15px;font-weight:700}
+.ib:active{background:var(--chip)}
+.ib.back{font-size:28px;line-height:1;padding:2px 10px 6px 0;color:var(--ink)}
+.top .track{font-size:12.5px;color:var(--sub);font-weight:500}
+.top h1{margin:2px 0 0;font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+
+/* ── 검색창 ── */
+.sbox{position:relative;margin:0 0 14px}
+.sbox input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 38px 11px 14px;font-size:14.5px;outline:none}
+.sbox input:focus{border-color:var(--brand)}
+.sbox .sclear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:var(--chip);color:var(--sub);width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:700;display:grid;place-items:center}
+.sres{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 14px;overflow:hidden}
+.sres-head{padding:9px 14px;font-size:12px;font-weight:700;color:var(--sub);border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.sitem{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 14px}
+.sitem:last-child{border-bottom:0}
+.sitem:active{background:var(--chip)}
+.sitem b{display:block;font-size:14.5px;color:var(--ink);line-height:1.4}
+.sitem small{display:block;font-size:12px;color:var(--brand);font-weight:600;margin-bottom:2px}
+.sitem span{display:block;font-size:12.5px;color:var(--sub);line-height:1.45;margin-top:2px}
+.sitem mark{background:var(--gold-soft);color:var(--ink);border-radius:3px;padding:0 2px}
+.sempty{padding:18px 14px;text-align:center;font-size:13.5px;color:var(--sub)}
+
+/* ── 홈 카드 ── */
+.hero,.tcard,.urow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 12px}
+.hero{background:var(--brand-soft);border-color:transparent;padding:18px}
+.hero .t,.tcard .t,.urow .t,.node .t{flex:1;min-width:0}
+.hero small{display:block;font-size:12px;color:var(--brand);font-weight:600}
+.hero b{display:block;font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.35;margin:2px 0;color:var(--ink)}
+.hero i{display:block;font-style:normal;font-size:13px;color:var(--sub)}
+.hero .go{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--on-brand);font-size:14px;font-weight:700}
+
+.tcard .code{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--chip);color:var(--sub);font-family:var(--serif);font-weight:600;font-size:14px}
+.tcard.ready .code{background:var(--brand-soft);color:var(--brand)}
+.tcard b{display:block;font-family:var(--serif);font-weight:600;font-size:17.5px;line-height:1.35}
+.tcard i,.urow i{display:block;font-style:normal;font-size:12.5px;color:var(--sub);line-height:1.5}
+.tcard i.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{color:var(--sub);font-size:20px;font-weight:700;flex:none}
+
+.pbar{position:relative;display:block;height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 6px}
+.pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:9px}
+.pbar .m{background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--brand)}
+.pbar .d{background:var(--brand)}
+.pbar.sm{display:inline-block;width:20px;height:7px;margin:0 3px 0 8px;vertical-align:middle}
+.legend{font-size:11.5px;color:var(--sub);text-align:center;margin:6px 0 0}
+
+/* ── 장 아코디언 및 레슨 노드 ── */
+.urow{margin:0 0 8px;padding:13px 14px}
+.urow .no{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--chip);color:var(--sub)}
+.urow.now .no{background:var(--brand);color:var(--on-brand)}
+.urow.done .no{background:var(--brand-soft);color:var(--brand)}
+.urow.prep{opacity:.76}
+.urow b{display:block;font-size:15.5px;line-height:1.4}
+.urow .bar2{display:block;height:5px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
+.urow .bar2 i{display:block;height:100%;background:var(--brand)}
+.urow.ex{border-color:var(--brand)}
+
+.ubody{margin:-2px 0 14px;padding:4px 4px 6px 14px}
+.node{display:flex;align-items:center;gap:12px;margin:9px 0;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;text-align:left;padding:12px 14px}
+.node:active{background:var(--chip)}
+.node .dot{width:42px;height:42px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:13.5px;font-weight:700;background:var(--chip);color:var(--sub)}
+.node.done .dot{background:var(--brand);color:var(--on-brand)}
+.node.now{border-color:var(--brand)}
+.node.now .dot{background:var(--brand-soft);color:var(--brand)}
+.node .t b{display:block;font-size:15px;line-height:1.35}
+.node .t i{display:block;font-style:normal;color:var(--sub);font-size:12.5px;margin-top:2px}
+.node .bar2{display:block;height:5px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden;max-width:180px}
+.node .bar2 i{display:block;height:100%;background:var(--brand)}
+
+.vlist{margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.6;color:var(--sub)}
+.vlist li{margin:2px 0}
+.note{font-size:12px;color:var(--sub);text-align:center;margin:20px 0 0;line-height:1.6}
+
+/* ── 리더 화면 ── */
+#reader{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);z-index:4}
+.rtop{padding:calc(10px + env(safe-area-inset-top)) 16px 6px;max-width:560px;width:100%;margin:0 auto}
+.rrow{display:flex;align-items:center;gap:6px}
+.sec{flex:1;min-width:0;font-size:13px;color:var(--sub);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.segs{display:flex;gap:3px;margin-top:8px}
+.segs i{flex:1;height:5px;border-radius:9px;background:var(--line);overflow:hidden;position:relative}
+.segs i b{position:absolute;inset:0;width:0;background:var(--brand);transition:width .3s}
+.stagebox{flex:1;overflow:hidden;position:relative}
+.cardv{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:12px 16px 14px}
+.cardv .in{max-width:560px;margin:0 auto}
+.cardv svg{width:100%;max-height:var(--svgmax,34vh);display:block;height:auto}
+.enter-r{animation:inR .28s cubic-bezier(.2,.8,.2,1)}
+.enter-l{animation:inL .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes inR{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateY(-34px)}to{opacity:1;transform:none}}
+.rv{opacity:0;animation:rv .42s ease forwards}
+@keyframes rv{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── 카드 콘텐츠 스타일 ── */
+.ts{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:2px 10px;border-radius:99px;margin-bottom:10px}
+.ts.pharm{color:var(--pharm);background:var(--pharm-soft)}
+.cont{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--sub);margin:0 0 10px}
+.cont .ts{margin:0}
+.cont i{font-style:normal;font-weight:500;opacity:.85}
+
+.cardv h2{font-size:calc(var(--fs) + 4.5px);line-height:1.4;margin:2px 0 11px;letter-spacing:-.02em;font-weight:700}
+.cardv p,.cardv li{font-size:var(--fs)}
+.cardv p{margin:0 0 11px}
+.cardv ul,.cardv ol{padding-left:20px;margin:0 0 11px}
+.cardv li{margin:5px 0}
+.hl{background:linear-gradient(transparent 58%,var(--gold-soft) 58%);font-weight:700}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 15px;margin:0 0 12px}
+.box.brand{background:var(--brand-soft);border-color:transparent}
+.box.gold{background:var(--gold-soft);border-color:transparent}
+.box.pharm{background:var(--pharm-soft);border-color:transparent}
+.box h3{margin:0 0 5px;font-size:var(--fs);font-weight:700}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.big{font-size:calc(var(--fs) + 12px);font-weight:900;letter-spacing:-.03em;line-height:1.25;margin:4px 0 6px}
+.lbl{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.02em;margin-bottom:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.two .box{margin:0}
+@media (max-width:480px){.two:not(.keep){grid-template-columns:1fr}}
+.two .box p{font-size:calc(var(--fs) - 1.5px);margin:0}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.quote{background:var(--brand-soft);border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:0 0 12px;font-family:var(--serif);font-size:calc(var(--fs) + .5px);font-weight:600;line-height:1.6;color:var(--ink)}
+.eq{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:0 0 12px;text-align:center;font-family:Georgia,serif;font-size:calc(var(--fs) + 1.5px);font-weight:700;letter-spacing:.01em}
+.eq small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:12.5px;font-weight:500;color:var(--sub);margin-top:4px}
+
+.cover{text-align:center;padding:24px 0 8px}
+.cover .badge{display:inline-flex;align-items:center;justify-content:center;min-width:68px;height:44px;padding:0 16px;border-radius:12px;background:var(--brand-soft);color:var(--brand);font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:14px}
+.cover h2{font-family:var(--serif);font-size:calc(var(--fs) + 7px);font-weight:600;margin:0 0 10px}
+.cover .kw{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:14px 0}
+.cover .kw span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13.5px;font-weight:600}
+
+table.t{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:calc(var(--fs) - 1.5px)}
+table.t td,table.t th{padding:8px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font-size:12px;color:var(--sub);font-weight:700}
+
+/* ── 분자 구조식(RDKit) 및 다이어그램 ── */
+.mol-wrap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 12px;text-align:center}
+.mol-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.mol-grid .mol-wrap{margin:0;padding:8px}
+.mol-cap{font-size:12.5px;font-weight:700;color:var(--sub);margin-top:4px}
+.mol-svg{width:100%;max-height:var(--svgmax,26vh);height:auto;margin:0 auto;color:var(--ink)}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 12px}
+
+/* ── 인터랙티브 장치 ── */
+.wbtn{border:1px solid transparent;border-radius:10px;padding:9px 13px;font-weight:700;background:var(--brand);color:var(--on-brand);font-size:14px}
+.wbtn.ghost{background:var(--chip);color:var(--ink);border-color:var(--line)}
+.wbtn.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.wbtn:disabled{opacity:.4}
+.wrow{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.read{font-size:13.5px;color:var(--sub)}
+.sl{margin:8px 0}
+.sl label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:2px}
+.sl input[type="range"]{width:100%;accent-color:var(--brand);margin:2px 0}
+.meter{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--brand);transition:width .25s}
+.layer{border-radius:10px;padding:10px 13px;margin:0 0 7px;color:#fff;font-weight:700;font-size:calc(var(--fs) - 1px);opacity:0;transform:translateY(8px);animation:rv .45s ease forwards}
+.layer small{display:block;font-weight:400;opacity:.92;font-size:12.5px}
+.steps{display:grid;gap:7px;margin:0 0 12px}
+.steps.pend{cursor:pointer}
+.steps .stp{padding:10px 13px;border-radius:10px;background:var(--card);border:1px solid var(--line);opacity:.16;transition:opacity .35s}
+.steps .stp.on{opacity:1}
+.steps .stp b{color:var(--brand)}
+.wpanel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 14px;margin:0 0 12px}
+.wpanel-stack{display:grid}
+.wpanel-state{grid-area:1/1;min-width:0}
+.wpanel-state[aria-hidden="true"]{visibility:hidden;pointer-events:none}
+
+/* ── 하단 컨트롤 ── */
+.rbot{padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.rbot .in{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.prev{flex:0 0 60px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;font-size:20px;font-weight:700;color:var(--sub)}
+.next{flex:1;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;background:var(--brand);color:var(--on-brand);box-shadow:0 3px 0 color-mix(in srgb,var(--brand) 68%,#000)}
+.next:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--brand) 68%,#000)}
+.next:disabled{background:var(--line);color:var(--sub);box-shadow:none}
+
+/* ── 완료 화면 ── */
+div.done{text-align:center;padding:24px 0 10px}
+div.done .badge{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-size:28px;font-weight:700;margin-bottom:12px}
+div.done h2{font-family:var(--serif);font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.g2 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 6px}
+.g2 b{display:block;font-size:21px;color:var(--ink)}
+.g2 i{font-style:normal;font-size:12px;color:var(--sub)}
+
+/* ── 목차·백업 모달 시트 ── */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;z-index:8}
+.modal .sheet{background:var(--card);width:100%;max-width:560px;margin:0 auto;border-radius:18px 18px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));max-height:82dvh;overflow:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(36px);opacity:0}}
+.toc-list button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;padding:10px 6px;border-radius:10px;font-size:14.5px}
+.toc-list button:active{background:var(--chip)}
+.toc-list button i{font-style:normal;color:var(--sub);font-size:12px;min-width:24px}
+.toc-list button.cur{color:var(--brand);font-weight:700}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.mhead h3{margin:0;font-family:var(--serif);font-size:18px;font-weight:600}
+.bcode{width:100%;min-height:78px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px;font-family:monospace;font-size:12px;resize:vertical;margin:6px 0 10px}
+.mhr{border:0;border-top:1px solid var(--line);margin:14px 0}
+
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:700;z-index:12;animation:rv .2s ease;white-space:nowrap}
+
+@media (prefers-reduced-motion: reduce){
+  .enter-r,.enter-l,.rv,.layer{animation:none!important;opacity:1!important;transform:none!important}
+  .steps .stp{transition:none}
+}
+</style>
+
+</head>
+<body>
+
+<div id="home" class="wrap">
+  <div class="vbar">
+    <span class="brand-label">생화학 공부방</span>
+    <div class="tools">
+      <span class="streak-pill" id="streakPill" title="연속 학습일">0일 연속</span>
+      <button class="tbtn" id="themeBtn" aria-label="화면 테마 전환">자동</button>
+      <button class="tbtn" id="backupBtn" aria-label="진도 백업과 복원">백업</button>
+    </div>
+  </div>
+  <div class="top">
+    <div class="ttl">
+      <button class="ib back hidden" id="backBtn" aria-label="뒤로">‹</button>
+      <div>
+        <div class="track" id="hSub">구조와 촉매 · 생체에너지학과 대사 · 정보전달경로</div>
+        <h1 id="hTitle">생화학 공부방</h1>
+      </div>
+    </div>
+  </div>
+  <div class="sbox" id="searchBox">
+    <input id="searchInput" type="search" placeholder="용어·효소 검색 (예: ATP, chiral, cytosol)" autocomplete="off">
+    <button class="sclear hidden" id="searchClear" aria-label="검색어 지우기">✕</button>
+  </div>
+  <div class="sres hidden" id="searchRes"></div>
+  <div id="path"></div>
+  <p class="note">학습 진도는 이 기기 브라우저에 저장돼요.<br>다른 기기로 옮길 때는 오른쪽 위 '백업'에서 진도 코드를 복사하세요.</p>
+</div>
+
+<div id="reader" class="hidden">
+  <div class="rtop">
+    <div class="rrow">
+      <button class="ib" id="close" aria-label="닫기">✕</button>
+      <div class="sec" id="secName"></div>
+      <button class="ib" id="fontBtn" aria-label="글자 크기">가</button>
+      <button class="ib" id="tocBtn" aria-label="목차">☰</button>
+    </div>
+    <div class="segs" id="segs"></div>
+  </div>
+  <div class="stagebox" id="stagebox"><div class="cardv" id="cardv"><div class="in" id="cardIn"></div></div></div>
+  <div class="rbot"><div class="in"><button class="prev" id="prev" aria-label="이전">‹</button><button class="next" id="next">다음</button></div></div>
+</div>
+
+<div class="modal hidden" id="toc"><div class="sheet" id="tocSheet"></div></div>
+
+<div class="modal hidden" id="backupModal">
+  <div class="sheet" id="backupSheet">
+    <div class="mhead">
+      <h3>진도 백업과 복원</h3>
+      <button class="ib" id="backupClose" aria-label="닫기">✕</button>
+    </div>
+    <p class="read" style="margin:0 0 8px">현재 이 기기에 저장된 진도를 코드나 파일로 백업해 폰과 아이패드 사이에서 옮길 수 있어요.</p>
+    <div class="lbl">내 진도 코드</div>
+    <textarea class="bcode" id="exportCode" readonly></textarea>
+    <div class="wrow">
+      <button class="wbtn" id="copyCodeBtn">코드 복사</button>
+      <button class="wbtn ghost" id="dlJsonBtn">JSON 파일 저장</button>
+    </div>
+    <hr class="mhr">
+    <div class="lbl">다른 기기에서 가져온 코드 또는 JSON 파일 복원</div>
+    <textarea class="bcode" id="importCode" placeholder="백업 코드를 붙여 넣으세요"></textarea>
+    <div class="wrow">
+      <button class="wbtn" id="restoreCodeBtn">코드로 복원</button>
+      <button class="wbtn ghost" id="uploadJsonBtn">JSON 파일 불러오기</button>
+      <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden">
+    </div>
+  </div>
+</div>
+
+<script>
+const BUILD_VER = "20261222180616";
+/* 생화학 공부방 전체 카탈로그 (4개 부, 27개 장) */
+const CATALOG = [
+  {
+    id: "intro",
+    code: "서론",
+    title: "생화학의 기반",
+    sub: "세포, 화학, 열역학, 유전, 진화의 다섯 가지 토대",
+    chapters: [
+      {
+        n: 1,
+        title: "생화학의 기반",
+        sections: [
+          "1.1 세포적 기반",
+          "1.2 화학적 기반",
+          "1.3 물리적 기반",
+          "1.4 유전적 기반",
+          "1.5 진화적 기반"
+        ]
+      }
+    ]
+  },
+  {
+    id: "part1",
+    code: "I부",
+    title: "구조와 촉매",
+    sub: "물과 아미노산부터 단백질, 효소, 당, 핵산, 지질, 생체막, 신호전달까지",
+    chapters: [
+      {
+        n: 2,
+        title: "물",
+        sections: [
+          "2.1 수용액에서의 약한 상호작용들",
+          "2.2 생물계의 pH 변화에 대한 완충 작용",
+          "2.3 반응물로 작용하는 물",
+          "2.4 생물을 위한 물 환경의 적합성"
+        ]
+      },
+      {
+        n: 3,
+        title: "아미노산, 펩타이드, 단백질",
+        sections: [
+          "3.1 아미노산",
+          "3.2 펩타이드와 단백질",
+          "3.3 단백질의 연구",
+          "3.4 단백질의 구조: 1차 구조"
+        ]
+      },
+      {
+        n: 4,
+        title: "단백질의 3차원 구조",
+        sections: [
+          "4.1 단백질 구조의 개관",
+          "4.2 단백질의 2차 구조",
+          "4.3 단백질의 3차 및 4차 구조",
+          "4.4 단백질의 변성과 접힘"
+        ]
+      },
+      {
+        n: 5,
+        title: "단백질의 기능",
+        sections: [
+          "5.1 단백질과 리간드의 가역적 결합: 산소결합 단백질",
+          "5.2 단백질과 리간드 사이의 상보적 상호작용: 면역계와 면역글로불린",
+          "5.3 화학에너지에 의해 조절되는 단백질의 상호작용: 액틴, 마이오신, 분자 모터"
+        ]
+      },
+      {
+        n: 6,
+        title: "효소",
+        sections: [
+          "6.1 효소의 개요",
+          "6.2 효소의 작용",
+          "6.3 효소 작용 기전 연구를 위한 효소 반응속도론",
+          "6.4 효소 반응의 예",
+          "6.5 조절 효소"
+        ]
+      },
+      {
+        n: 7,
+        title: "탄수화물과 당생물학",
+        sections: [
+          "7.1 단당과 이당",
+          "7.2 다당",
+          "7.3 당포합체: 단백질글라이칸, 당단백질, 당지질",
+          "7.4 정보 분자로서의 탄수화물: 당 암호",
+          "7.5 탄수화물 연구"
+        ]
+      },
+      {
+        n: 8,
+        title: "뉴클레오타이드와 핵산",
+        sections: [
+          "8.1 몇 가지 기본 사항",
+          "8.2 핵산의 구조",
+          "8.3 핵산의 화학",
+          "8.4 뉴클레오타이드의 그 밖의 기능"
+        ]
+      },
+      {
+        n: 9,
+        title: "DNA-기반 정보기술",
+        sections: [
+          "9.1 유전자와 그 산물에 대한 연구",
+          "9.2 단백질 기능을 이해하기 위한 DNA-기반 방법들의 활용",
+          "9.3 유전체학과 인간 이야기"
+        ]
+      },
+      {
+        n: 10,
+        title: "지질",
+        sections: [
+          "10.1 저장 지질",
+          "10.2 막의 구성요소 지질",
+          "10.3 신호, 보조인자, 색소 등으로 작용하는 지질",
+          "10.4 지질 연구방법"
+        ]
+      },
+      {
+        n: 11,
+        title: "생체막과 수송",
+        sections: [
+          "11.1 막의 조성과 구조",
+          "11.2 막의 역동학",
+          "11.3 막을 통한 용질의 수송"
+        ]
+      },
+      {
+        n: 12,
+        title: "생체 신호전달",
+        sections: [
+          "12.1 신호전달의 일반적인 양상",
+          "12.2 G 단백질 짝지움 수용체와 이차 전령",
+          "12.3 시각, 후각, 그리고 미각에서 G 단백질 짝지움 수용체",
+          "12.4 수용체 타이로신 인산화효소",
+          "12.5 수용체 구아닐산 고리화효소, cGMP, 그리고 단백질 인산화효소 G",
+          "12.6 다가성 연결자 단백질과 막 유동섬",
+          "12.7 개폐 이온 통로",
+          "12.8 핵 호르몬 수용체에 의한 전사 조절",
+          "12.9 단백질 인산화효소에 의한 세포주기의 조절",
+          "12.10 종양유전자, 종양억제유전자, 세포예정사"
+        ]
+      }
+    ]
+  },
+  {
+    id: "part2",
+    code: "II부",
+    title: "생체에너지학과 대사",
+    sub: "ATP와 당분해, 시트르산 회로, 산화인산화부터 지질·질소 대사와 호르몬 통합까지",
+    chapters: [
+      {
+        n: 13,
+        title: "생체에너지학 및 생화학 반응의 유형들",
+        sections: [
+          "13.1 생체에너지학과 열역학",
+          "13.2 화학 논리와 공통 생화학 반응들",
+          "13.3 인산기 전달과 ATP",
+          "13.4 생물학적 산화-환원 반응"
+        ]
+      },
+      {
+        n: 14,
+        title: "당분해, 포도당신생성 및 인산 오탄당 경로",
+        sections: [
+          "14.1 당분해",
+          "14.2 당분해의 공급 대사경로",
+          "14.3 혐기 상태의 피루브산의 대사 운명: 발효",
+          "14.4 포도당신생성",
+          "14.5 포도당 산화와 인산 오탄당 경로"
+        ]
+      },
+      {
+        n: 15,
+        title: "대사조절의 원리",
+        sections: [
+          "15.1 대사경로의 조절",
+          "15.2 대사조절 분석",
+          "15.3 당분해와 포도당신생성의 통합 조절",
+          "15.4 동물의 글리코겐 대사",
+          "15.5 글리코겐 합성과 분해의 통합 조절"
+        ]
+      },
+      {
+        n: 16,
+        title: "시트르산 회로",
+        sections: [
+          "16.1 아세틸-CoA(활성형 아세트산)의 생성",
+          "16.2 시트르산 회로의 반응",
+          "16.3 시트르산 회로의 조절"
+        ]
+      },
+      {
+        n: 17,
+        title: "지방산의 이화",
+        sections: [
+          "17.1 지방의 소화, 동원 및 운반",
+          "17.2 지방산의 산화",
+          "17.3 케톤체"
+        ]
+      },
+      {
+        n: 18,
+        title: "아미노산 산화와 요소 생성",
+        sections: [
+          "18.1 아미노기의 대사 운명",
+          "18.2 질소 배설과 요소 회로",
+          "18.3 아미노산 분해 경로"
+        ]
+      },
+      {
+        n: 19,
+        title: "산화인산화",
+        sections: [
+          "19.1 미토콘드리아의 전자전달 반응",
+          "19.2 ATP 합성",
+          "19.3 산화인산화의 조절",
+          "19.4 열생성, 스테로이드 합성, 세포자멸사에서 미토콘드리아의 역할"
+        ]
+      },
+      {
+        n: 20,
+        title: "지질의 생합성",
+        sections: [
+          "20.1 지방산과 아이코사노이드의 생합성",
+          "20.2 트라이아실글리세롤의 생합성",
+          "20.3 막 인지질의 생합성",
+          "20.4 콜레스테롤과 스테로이드 및 아이소프레노이드의 생합성"
+        ]
+      },
+      {
+        n: 21,
+        title: "아미노산, 뉴클레오타이드 및 관련 물질의 생합성",
+        sections: [
+          "21.1 질소 대사의 개요",
+          "21.2 아미노산의 생합성",
+          "21.3 아미노산에서 유도되는 분자들",
+          "21.4 뉴클레오타이드의 생합성과 분해"
+        ]
+      },
+      {
+        n: 22,
+        title: "포유동물 대사의 호르몬 조절과 통합",
+        sections: [
+          "22.1 호르몬: 다양한 기능을 위한 다양한 구조",
+          "22.2 연료 대사의 호르몬 조절",
+          "22.3 비만과 체중 조절",
+          "22.4 비만, 대사증후군 그리고 제2형 당뇨병"
+        ]
+      }
+    ]
+  },
+  {
+    id: "part3",
+    code: "III부",
+    title: "정보전달경로",
+    sub: "유전자와 염색체부터 DNA 복제·복구, RNA 가공, 단백질 합성, 발현 조절까지",
+    chapters: [
+      {
+        n: 23,
+        title: "유전자와 염색체",
+        sections: [
+          "23.1 염색체의 구성성분",
+          "23.2 DNA 초나선 구조",
+          "23.3 염색체의 구조"
+        ]
+      },
+      {
+        n: 24,
+        title: "DNA 대사",
+        sections: [
+          "24.1 DNA 복제",
+          "24.2 DNA 복구",
+          "24.3 DNA 재조합"
+        ]
+      },
+      {
+        n: 25,
+        title: "RNA 대사",
+        sections: [
+          "25.1 DNA-의존 RNA 합성",
+          "25.2 RNA의 가공",
+          "25.3 RNA와 DNA의 RNA-의존 합성"
+        ]
+      },
+      {
+        n: 26,
+        title: "단백질 대사",
+        sections: [
+          "26.1 유전암호",
+          "26.2 단백질 합성",
+          "26.3 단백질의 표적화와 분해"
+        ]
+      },
+      {
+        n: 27,
+        title: "유전자 발현의 조절",
+        sections: [
+          "27.1 유전자 조절의 원리",
+          "27.2 세균에서 유전자 발현의 조절",
+          "27.3 진핵생물에서 유전자 발현의 조절"
+        ]
+      }
+    ]
+  }
+];
+
+const CHAPTER_META = {"1":[{"id":"ch01-1","code":"1.1","title":"세포적 기반","sub":"세포 구조, 3영역, 영양 분류, 원핵·진핵, 초분자","cards":15},{"id":"ch01-2","code":"1.2","title":"화학적 기반","sub":"탄소 골격, 작용기, 거대분자, 입체이성질체, 입체특이성","cards":14},{"id":"ch01-3","code":"1.3","title":"물리적 기반","sub":"동적 항정상태, 자유에너지, ATP 짝짓기, 효소, 대사 조절","cards":12},{"id":"ch01-4","code":"1.4","title":"유전적 기반","sub":"DNA 상보적 복제·복구, 선형 서열에서 3차원 단백질로","cards":8},{"id":"ch01-5","code":"1.5","title":"진화적 기반","sub":"돌연변이, 화학적 진화, RNA 세계, 내공생, 상동 유전자","cards":10}]};
+</script>
+<script src="./search_index.js?v=20261222180616"></script>
+<script>
+/* ═════════ 생화학 공부방 엔진 ═════════ */
+const $ = s => document.querySelector(s);
+const SKEY = "biochem_v1_";
+const lsx = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+const st = {
+  get(k, d) { const v = lsx.get(SKEY + k); if (v == null) return d; try { return JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { lsx.set(SKEY + k, JSON.stringify(v)); }
+};
+
+/* ── 테마(자동 / 라이트 / 다크) ── */
+const THEMES = ["auto", "light", "dark"];
+const THEME_LABEL = { auto: "자동", light: "라이트", dark: "다크" };
+function applyTheme(t) {
+  if (t === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", t);
+  const dark = t === "dark" || (t === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const meta = $("#themeMeta");
+  if (meta) meta.setAttribute("content", dark ? "#181a18" : "#fbfaf7");
+  const btn = $("#themeBtn");
+  if (btn) btn.textContent = THEME_LABEL[t] || "자동";
+}
+let themeMode = st.get("theme", "auto");
+if (!THEMES.includes(themeMode)) themeMode = "auto";
+applyTheme(themeMode);
+$("#themeBtn").onclick = () => {
+  themeMode = THEMES[(THEMES.indexOf(themeMode) + 1) % THEMES.length];
+  st.set("theme", themeMode);
+  applyTheme(themeMode);
+  toast(`화면 테마: ${THEME_LABEL[themeMode]}`);
+};
+if (window.matchMedia) {
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (themeMode === "auto") applyTheme("auto"); });
+}
+
+/* ── 확대·축소 막기 (아이패드·폰 빠른 연속 탭 대응) ── */
+["gesturestart", "gesturechange", "gestureend"].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+document.addEventListener("dblclick", e => e.preventDefault(), { passive: false });
+let lastTouchEnd = 0;
+document.addEventListener("touchend", e => {
+  const now = Date.now();
+  if (now - lastTouchEnd < 350 && e.changedTouches.length === 1 && !e.target.closest("input,textarea,select")) {
+    e.preventDefault();
+    const b = e.target.closest("button") || e.target;
+    if (!b.disabled) b.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+  }
+  lastTouchEnd = now;
+}, { passive: false });
+
+/* ── 동적 장 로더 ── */
+const CHAPTER_CACHE = {};
+const CHAPTER_PROMISE = {};
+window.__BIOCHEM_REGISTER__ = function(chNum, lessons) {
+  CHAPTER_CACHE[chNum] = lessons;
+};
+function loadChapter(chNum) {
+  if (CHAPTER_CACHE[chNum]) return Promise.resolve(CHAPTER_CACHE[chNum]);
+  if (CHAPTER_PROMISE[chNum]) return CHAPTER_PROMISE[chNum];
+  CHAPTER_PROMISE[chNum] = new Promise((resolve, reject) => {
+    const fn = `ch${String(chNum).padStart(2, "0")}.js`;
+    const s = document.createElement("script");
+    s.src = `./chapters/${fn}?v=${BUILD_VER}`;
+    s.onload = () => {
+      if (CHAPTER_CACHE[chNum]) resolve(CHAPTER_CACHE[chNum]);
+      else reject(new Error("Chapter data missing: " + chNum));
+    };
+    s.onerror = () => reject(new Error("Failed to load " + fn));
+    document.head.appendChild(s);
+  });
+  return CHAPTER_PROMISE[chNum];
+}
+
+/* ── 카탈로그 색인 ── */
+const CHAPTER_MAP = {};
+CATALOG.forEach(part => {
+  part.chapters.forEach(ch => {
+    CHAPTER_MAP[ch.n] = { part, ch };
+  });
+});
+const READY_META = (typeof CHAPTER_META !== "undefined" ? CHAPTER_META : {});
+const ALL_LESSONS_META = [];
+CATALOG.forEach(part => {
+  part.chapters.forEach(ch => {
+    const ls = READY_META[ch.n] || [];
+    ls.forEach(l => ALL_LESSONS_META.push(Object.assign({ ch: ch.n, partId: part.id }, l)));
+  });
+});
+
+const FS = [15.5, 16.5, 18, 19.5];
+let fsI = st.get("fs", 1);
+if (typeof fsI !== "number" || fsI < 0 || fsI >= FS.length) fsI = 1;
+document.documentElement.style.setProperty("--fs", FS[fsI] + "px");
+
+let L = null, SECS = [], idx = 0, mode = "read";
+let pg = 0, pages = null, pagesKey = "", wantLast = false;
+const stepMem = {};
+
+const isDone = id => !!st.get("done_" + id, false);
+const posOf = id => st.get("pos_" + id, 0);
+const DAY = 864e5;
+
+function toast(t) {
+  const old = document.querySelector(".toast");
+  if (old) old.remove();
+  const d = document.createElement("div");
+  d.className = "toast";
+  d.textContent = t;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 2200);
+}
+
+function touchStreak() {
+  const d = new Date().toISOString().slice(0, 10);
+  const y = new Date(Date.now() - DAY).toISOString().slice(0, 10);
+  const last = st.get("lastDay", "");
+  if (last !== d) {
+    st.set("streak", last === y ? st.get("streak", 0) + 1 : 1);
+    st.set("lastDay", d);
+  }
+}
+
+function partProg(part) {
+  let tot = part.chapters.length, made = 0, done = 0;
+  part.chapters.forEach(ch => {
+    const ls = READY_META[ch.n] || [];
+    if (ls.length) {
+      made += 1;
+      done += ls.filter(l => isDone(l.id)).length / ls.length;
+    }
+  });
+  return { tot, made, done, pm: tot ? made / tot : 0, pd: tot ? done / tot : 0 };
+}
+const pct = x => x > 0 && x < 0.01 ? "1% 미만" : Math.round(x * 100) + "%";
+const pbar = p => `<span class="pbar"><i class="m" style="width:${p.pm * 100}%"></i><i class="d" style="width:${p.pd * 100}%"></i></span>`;
+
+function nextLessonMeta() {
+  if (!ALL_LESSONS_META.length) return null;
+  const lastId = st.get("last_lesson", "");
+  const li = ALL_LESSONS_META.findIndex(x => x.id === lastId);
+  if (li >= 0) {
+    if (!isDone(ALL_LESSONS_META[li].id)) return ALL_LESSONS_META[li];
+    const after = ALL_LESSONS_META.find((x, k) => k > li && !isDone(x.id));
+    if (after) return after;
+  }
+  return ALL_LESSONS_META.find(x => !isDone(x.id)) || ALL_LESSONS_META[0];
+}
+
+let view = st.get("view", { lv: "root" });
+function setView(v) {
+  view = v;
+  st.set("view", v);
+  home();
+  window.scrollTo(0, 0);
+}
+
+/* ── 홈 화면 렌더링 ── */
+function home() {
+  const sk = st.get("streak", 0);
+  $("#streakPill").textContent = `${sk}일 연속`;
+  if (!view || (view.lv === "part" && !CATALOG.some(p => p.id === view.p))) view = { lv: "root" };
+  $("#backBtn").classList.toggle("hidden", view.lv === "root");
+  $("#searchBox").classList.toggle("hidden", view.lv !== "root");
+  if (view.lv !== "root") $("#searchRes").classList.add("hidden");
+
+  let h = "";
+  if (view.lv === "root") {
+    $("#hSub").textContent = "구조와 촉매 · 생체에너지학과 대사 · 정보전달경로";
+    $("#hTitle").textContent = "생화학 공부방";
+    const nx = nextLessonMeta();
+    if (nx) {
+      const pos = posOf(nx.id), cm = CHAPTER_MAP[nx.ch];
+      const lbl = pos > 0 ? "이어서 읽기" : isDone(nx.id) ? "다시 읽기" : "다음 레슨";
+      const sub = pos > 0 ? `${pos + 1}/${nx.cards}장부터 이어서` : `카드 ${nx.cards}장 · ${nx.sub}`;
+      h += `<button class="hero" data-open="${nx.ch}:${nx.id}"><span class="t"><small>${lbl} · ${nx.ch}장 ${cm.ch.title}</small><b>${nx.code} ${nx.title}</b><i>${sub}</i></span><span class="go">▶</span></button>`;
+    }
+    CATALOG.forEach(part => {
+      const p = partProg(part);
+      const chRange = part.chapters.length === 1 ? `${part.chapters[0].n}장` : `${part.chapters[0].n}~${part.chapters[part.chapters.length - 1].n}장`;
+      const stat = p.made ? `${chRange} · ${p.made}/${p.tot}장 공개 · 완료 ${pct(p.pd)}` : `${chRange} · 순차 제작 예정`;
+      h += `<button class="tcard${p.made ? " ready" : ""}" data-p="${part.id}"><span class="code">${part.code}</span><span class="t"><b>${part.title}</b><i class="one">${part.sub}</i>${pbar(p)}<i>${stat}</i></span><span class="chev">›</span></button>`;
+    });
+    h += `<p class="legend"><span class="pbar sm"><i class="m" style="width:100%"></i></span> 공개된 장 <span class="pbar sm"><i class="d" style="width:100%"></i></span> 읽은 범위</p>`;
+  } else {
+    const part = CATALOG.find(p => p.id === view.p);
+    $("#hSub").textContent = `${part.code} · 원하는 장과 레슨부터 자유롭게 읽을 수 있어요`;
+    $("#hTitle").textContent = part.title;
+    const firstReady = (part.chapters.find(ch => (READY_META[ch.n] || []).length) || part.chapters[0]).n;
+    const openCh = view.open != null ? view.open : firstReady;
+    const nx = nextLessonMeta();
+    part.chapters.forEach(ch => {
+      const ls = READY_META[ch.n] || [];
+      const nd = ls.filter(l => isDone(l.id)).length;
+      const cdone = ls.length > 0 && nd === ls.length;
+      const ex = ch.n === openCh;
+      const isNow = nx && nx.ch === ch.n;
+      const cls = cdone ? "done" : !ls.length ? "prep" : isNow ? "now" : "open";
+      const line = ls.length ? `레슨 ${ls.length}개 · ${nd}개 완료` : `${ch.sections.length}개 절 · 제작 예정`;
+      h += `<button class="urow ${cls}${ex ? " ex" : ""}" data-ch="${ch.n}"><span class="no">${cdone ? "✓" : ch.n}</span><span class="t"><b>${ch.n}장. ${ch.title}</b><i>${line}</i>${ls.length ? `<span class="bar2"><i style="width:${nd / ls.length * 100}%"></i></span>` : ""}</span><span class="chev">${ex ? "−" : "+"}</span></button>`;
+      if (!ex) return;
+      h += `<div class="ubody">`;
+      if (ls.length) {
+        ls.forEach(l => {
+          const done = isDone(l.id), pos = posOf(l.id), cur = nx && nx.id === l.id;
+          const ncls = done ? "done" : cur ? "now" : "open";
+          const sub = done ? `완료 · 다시 읽기 · 카드 ${l.cards}장` : pos > 0 ? `이어 읽기 · ${pos + 1}/${l.cards}장` : `카드 ${l.cards}장 · ${l.sub}`;
+          h += `<button class="node ${ncls}" data-open="${ch.n}:${l.id}"><span class="dot">${done ? "✓" : l.code}</span><span class="t"><b>${l.title}</b><i>${sub}</i>${!done && pos > 0 ? `<span class="bar2"><i style="width:${pos / l.cards * 100}%"></i></span>` : ""}</span></button>`;
+        });
+      } else {
+        h += `<p class="read" style="margin:6px 0 4px">이 장은 순서대로 제작 중이에요. 예정된 절 목차:</p><ol class="vlist">${ch.sections.map(s => `<li>${s}</li>`).join("")}</ol>`;
+      }
+      h += `</div>`;
+    });
+  }
+  $("#path").innerHTML = h;
+  document.querySelectorAll("#path [data-p]").forEach(b => b.onclick = () => setView({ lv: "part", p: b.dataset.p }));
+  document.querySelectorAll("#path [data-ch]").forEach(b => b.onclick = () => {
+    const n = +b.dataset.ch;
+    setView(Object.assign({}, view, { open: b.classList.contains("ex") ? -1 : n }));
+  });
+  document.querySelectorAll("#path [data-open]").forEach(b => b.onclick = () => {
+    const [ch, lid] = b.dataset.open.split(":");
+    openLesson(+ch, lid);
+  });
+}
+$("#backBtn").onclick = () => setView({ lv: "root" });
+
+/* ── 키워드·용어 검색 ── */
+function escHtml(s) {
+  return s.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+}
+function renderSearch(q) {
+  const res = $("#searchRes"), clr = $("#searchClear");
+  const term = q.trim();
+  clr.classList.toggle("hidden", !term);
+  if (!term) { res.classList.add("hidden"); return; }
+  const idxData = (typeof SEARCH_INDEX !== "undefined" && Array.isArray(SEARCH_INDEX)) ? SEARCH_INDEX : [];
+  const low = term.toLowerCase();
+  const hits = [];
+  for (let i = 0; i < idxData.length; i++) {
+    const it = idxData[i];
+    const tHit = it.t.toLowerCase().includes(low);
+    const kHit = (it.k || "").toLowerCase().includes(low);
+    const bHit = it.b.toLowerCase().includes(low);
+    if (tHit || kHit || bHit) {
+      hits.push({ it, score: (tHit ? 3 : 0) + (kHit ? 2 : 0) + (bHit ? 1 : 0) });
+    }
+  }
+  hits.sort((a, b) => b.score - a.score);
+  const shown = hits.slice(0, 20);
+  const re = new RegExp("(" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+  const mark = s => escHtml(s).replace(re, "<mark>$1</mark>");
+  if (!shown.length) {
+    res.innerHTML = `<div class="sempty">'${escHtml(term)}'에 맞는 카드가 아직 없어요.</div>`;
+  } else {
+    res.innerHTML = `<div class="sres-head"><span>검색 결과 ${hits.length}건${hits.length > 20 ? " (상위 20건)" : ""}</span></div>` +
+      shown.map(({ it }) => {
+        const pos = it.b.toLowerCase().indexOf(low);
+        const start = pos > 28 ? pos - 24 : 0;
+        const snip = (start > 0 ? "…" : "") + it.b.slice(start, start + 92) + (start + 92 < it.b.length ? "…" : "");
+        return `<button class="sitem" data-jump="${it.ch}:${it.lid}:${it.ci}"><small>${it.ch}장 · ${escHtml(it.sec)}</small><b>${mark(it.t)}</b><span>${mark(snip)}</span></button>`;
+      }).join("");
+    res.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => {
+      const [ch, lid, ci] = b.dataset.jump.split(":");
+      openLesson(+ch, lid, +ci);
+    });
+  }
+  res.classList.remove("hidden");
+}
+$("#searchInput").addEventListener("input", e => renderSearch(e.target.value));
+$("#searchClear").onclick = () => { $("#searchInput").value = ""; renderSearch(""); $("#searchInput").focus(); };
+
+/* ── 레슨 열기·닫기 ── */
+async function openLesson(chNum, lessonId, jumpCard) {
+  let lessons;
+  try {
+    lessons = await loadChapter(chNum);
+  } catch (e) {
+    toast("장 데이터를 불러오지 못했어요");
+    return;
+  }
+  const found = lessons.find(x => x.id === lessonId);
+  if (!found) { toast("레슨을 찾을 수 없어요"); return; }
+  L = found;
+  st.set("last_lesson", L.id);
+  const cm = CHAPTER_MAP[chNum];
+  if (cm) {
+    view = { lv: "part", p: cm.part.id, open: chNum };
+    st.set("view", view);
+  }
+  SECS = L.secs.slice();
+  $("#home").classList.add("hidden");
+  $("#reader").classList.remove("hidden");
+  $("#segs").innerHTML = SECS.map(() => "<i><b></b></i>").join("");
+  if (L.cards.length && L.cards[0].h.includes("카드 0장")) {
+    L.cards[0].h = L.cards[0].h.replace("카드 0장", `카드 ${L.cards.length}장`);
+  }
+  idx = typeof jumpCard === "number" ? Math.max(0, Math.min(jumpCard, L.cards.length - 1)) : Math.min(posOf(L.id), L.cards.length - 1);
+  mode = "read";
+  pg = 0;
+  pagesKey = "";
+  $("#next").onclick = () => go(1);
+  render(0);
+}
+function closeReader() {
+  $("#toc").classList.add("hidden");
+  $("#reader").classList.add("hidden");
+  $("#home").classList.remove("hidden");
+  $("#next").onclick = () => go(1);
+  home();
+}
+$("#close").onclick = closeReader;
+$("#fontBtn").onclick = () => {
+  fsI = (fsI + 1) % FS.length;
+  st.set("fs", fsI);
+  document.documentElement.style.setProperty("--fs", FS[fsI] + "px");
+  refreshReader();
+};
+function refreshReader() {
+  if (!L || $("#reader").classList.contains("hidden") || mode !== "read") return;
+  pagesKey = "";
+  render(0);
+}
+function setSegs(secI, frac) {
+  [...$("#segs").children].forEach((el, k) => {
+    el.firstChild.style.width = (k < secI ? 100 : k === secI ? frac * 100 : 0) + "%";
+  });
+}
+
+/* ── 자동 쪽 나누기 엔진 (Valley 공부방 계승) ── */
+function tagHtml(c) {
+  if (c.tag === "약학 연결") return `<span class="ts pharm">약학 연결</span>`;
+  return `<span class="ts">${escHtml(c.tag || `${L.code} ${L.title}`)}</span>`;
+}
+function availH() {
+  const b = $("#cardv"), cs = getComputedStyle(b);
+  return b.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 4;
+}
+function paginate(c) {
+  const box = $("#cardv"), A = availH();
+  const m = document.createElement("div");
+  m.className = "in";
+  m.style.cssText = `position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:${$("#cardIn").getBoundingClientRect().width}px`;
+  m.innerHTML = (c.cover ? "" : tagHtml(c)) + c.h;
+  box.appendChild(m);
+  if (c.w && L.widgets && L.widgets[c.w]) { try { L.widgets[c.w](m); } catch (e) {} }
+  const ww = el => !!(el.id || el.matches(".wrow,svg,.steps,.wpanel,.mol-wrap,.mol-grid,.diagram") || el.querySelector("[id],.stpbtn,svg,.wpanel"));
+  const pureEls = el => [...el.childNodes].every(n => n.nodeType === 1 || !n.textContent.trim());
+  [...m.children].forEach(el => {
+    if (el.matches(".two:not(.keep)") && !ww(el) && getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length === 1) {
+      const kids = [...el.children];
+      kids.forEach(k => k.style.marginBottom = "10px");
+      el.replaceWith(...kids);
+    }
+  });
+  m.querySelectorAll(".stpbtn").forEach(b => {
+    const w = b.closest(".wrow");
+    (w && w.querySelectorAll("button,input,select").length === 1 ? w : b).remove();
+  });
+  m.querySelectorAll(".steps").forEach(stEl => { if (stEl.offsetHeight > A * 0.55) stEl.classList.add("flat"); });
+  const mTop = m.getBoundingClientRect().top, top = el => el.getBoundingClientRect().top - mTop;
+  const splittable = el => !ww(el) && pureEls(el) && (el.tagName === "TABLE" ? el.rows.length : el.children.length) > 1 && (/^(UL|OL|TABLE)$/.test(el.tagName) || el.matches(".box,.steps.flat"));
+  const flatSteps = el => el.matches(".steps.flat");
+  let key = 0;
+  const units = [];
+  function explode(el, chain, bottom) {
+    if (splittable(el) || flatSteps(el)) {
+      const cs = getComputedStyle(el);
+      const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth) + parseFloat(cs.marginBottom);
+      const contentBottom = el.getBoundingClientRect().bottom - mTop - parseFloat(cs.paddingBottom) - parseFloat(cs.borderBottomWidth);
+      let kids = el.tagName === "TABLE" ? [...el.rows] : [...el.children], head = "";
+      if (el.tagName === "TABLE" && kids[0].querySelector("th")) { head = kids[0].outerHTML; kids = kids.slice(1); }
+      const tag = el.tagName.toLowerCase(), k = ++key;
+      const attrs = [...el.attributes].filter(a => a.name !== "start").map(a => ` ${a.name}="${a.value.replace(/"/g, "&quot;")}"`).join("");
+      const w = { key: k, pad: pad + (head ? 34 : 0), open: j => `<${tag}${attrs}${tag === "ol" ? ` start="${j + 1}"` : ""}>${head}`, close: `</${tag}>` };
+      kids.forEach((ch, j) => explode(ch, chain.concat([Object.assign({ j }, w)]), kids[j + 1] ? top(kids[j + 1]) : contentBottom));
+      return;
+    }
+    units.push({ html: el.outerHTML, h: bottom - top(el), chain, ww: ww(el), glue: el.matches(".lbl,h3,span.ts,h2") });
+  }
+  const kids = [...m.children];
+  kids.forEach((el, i) => explode(el, [], kids[i + 1] ? top(kids[i + 1]) : m.scrollHeight));
+  const merged = [];
+  units.forEach(u => {
+    const q = merged[merged.length - 1];
+    if (u.ww && q && q.ww && q.chain.length === u.chain.length && q.chain.every((w, i) => w.key === u.chain[i].key)) {
+      q.html += u.html; q.h += u.h;
+    } else merged.push(Object.assign({}, u));
+  });
+  const fullHtml = m.innerHTML;
+  let fitsOne = m.scrollHeight <= A;
+  for (let s = 0.96; !fitsOne && s > 0.83; s -= 0.04) {
+    m.style.setProperty("--fs", (FS[fsI] * s).toFixed(2) + "px");
+    m.style.setProperty("--svgmax", (34 * s * s).toFixed(1) + "vh");
+    fitsOne = m.scrollHeight <= A;
+  }
+  m.style.removeProperty("--fs");
+  m.style.removeProperty("--svgmax");
+  const title = (m.querySelector("h2") || {}).textContent || "";
+  const contHtml = `<div class="cont">${tagHtml(c)}<span>${escHtml(title)}</span><i>이어서</i></div>`;
+  m.innerHTML = contHtml;
+  const contH = m.firstChild.offsetHeight + 12;
+  m.remove();
+  const common = (a, b) => { let i = 0; while (i < a.length && i < b.length && a[i].key === b[i].key) i++; return i; };
+  const out = [];
+  let cur = [], used = 0, stack = [];
+  const cost = (u, stk) => u.h + u.chain.slice(common(stk, u.chain)).reduce((s, w) => s + w.pad, 0);
+  merged.forEach(u => {
+    const cap = A - (out.length ? contH : 0);
+    let add = cost(u, stack);
+    if (cur.length && !cur.every(x => x.glue) && used + add > cap) {
+      const carry = [];
+      while (cur.length > 1 && cur[cur.length - 1].glue && !cur.slice(0, -1).every(x => x.glue)) carry.unshift(cur.pop());
+      out.push(cur); cur = carry; stack = []; used = 0;
+      carry.forEach(x => { used += cost(x, stack); stack = x.chain; });
+      add = cost(u, stack);
+    }
+    cur.push(u); used += add; stack = u.chain;
+  });
+  if (cur.length) {
+    if (out.length && used < A * 0.12 && !cur.some(x => x.ww)) out[out.length - 1].push(...cur);
+    else out.push(cur);
+  }
+  if (out.length > 1 && fitsOne && !out[0].some(u => u.ww) && out.some(us => us.some(u => u.ww))) return [fullHtml];
+  return out.map((us, pi) => {
+    let h = pi ? contHtml : "", stk = [];
+    us.forEach(u => {
+      const p = common(stk, u.chain);
+      for (let i = stk.length - 1; i >= p; i--) h += stk[i].close;
+      stk = stk.slice(0, p);
+      for (let i = p; i < u.chain.length; i++) { h += u.chain[i].open(u.chain[i].j); stk.push(u.chain[i]); }
+      h += u.html;
+    });
+    for (let i = stk.length - 1; i >= 0; i--) h += stk[i].close;
+    return h;
+  });
+}
+
+function fit() {
+  const b = $("#cardv"), inn = $("#cardIn");
+  inn.style.removeProperty("--fs");
+  inn.style.removeProperty("--svgmax");
+  let s = 1;
+  while (b.scrollHeight > b.clientHeight + 2 && s > 0.74) {
+    s -= 0.04;
+    inn.style.setProperty("--fs", (FS[fsI] * s).toFixed(2) + "px");
+    inn.style.setProperty("--svgmax", (34 * s * s).toFixed(1) + "vh");
+  }
+}
+
+function render(dir) {
+  const box = $("#cardv");
+  box.scrollTop = 0;
+  box.classList.remove("enter-r", "enter-l");
+  void box.offsetWidth;
+  if (dir) box.classList.add(dir > 0 ? "enter-r" : "enter-l");
+  if (mode === "read") {
+    const c = L.cards[idx], inSec = L.cards.filter(x => x.s === c.s), k = inSec.indexOf(c);
+    const key = [L.id, idx, fsI, box.clientWidth, box.clientHeight].join("|");
+    if (key !== pagesKey || !pages) {
+      $("#cardIn").innerHTML = "";
+      $("#cardIn").style.removeProperty("--fs");
+      pages = paginate(c);
+      pagesKey = key;
+    }
+    if (wantLast) { pg = pages.length - 1; wantLast = false; }
+    pg = Math.max(0, Math.min(pg, pages.length - 1));
+    $("#secName").textContent = `${c.s + 1}. ${SECS[c.s]}`;
+    setSegs(c.s, (k + (pg + 1) / pages.length) / inSec.length);
+    $("#cardIn").innerHTML = pages[pg];
+    $("#prev").disabled = idx === 0 && pg === 0;
+    $("#next").disabled = false;
+    st.set("pos_" + L.id, idx);
+    if (c.w && L.widgets && L.widgets[c.w]) { try { L.widgets[c.w]($("#cardIn")); } catch (e) {} }
+    document.querySelectorAll("#cardIn .steps").forEach((bx, bi) => {
+      const sp = [...bx.querySelectorAll(".stp")];
+      if (!sp.length) return;
+      const sk = [L.id, idx, pg, bi].join("|");
+      let cnt = Math.max(1, sp.filter(x => x.classList.contains("on")).length, stepMem[sk] || 0);
+      if (dir < 0) cnt = sp.length;
+      sp.slice(0, cnt).forEach(x => x.classList.add("on"));
+      stepMem[sk] = cnt;
+      bx.dataset.sk = sk;
+      bx.onclick = e => { if (!e.target.closest("button,a,input,select")) revealStep(); };
+    });
+    setNextLabel();
+    fit();
+  }
+}
+
+function pendingSteps() {
+  for (const bx of document.querySelectorAll("#cardIn .steps")) {
+    const sp = [...bx.querySelectorAll(".stp")];
+    const k = sp.filter(x => x.classList.contains("on")).length;
+    if (k < sp.length) return { bx, sp, k };
+  }
+  return null;
+}
+function setNextLabel() {
+  const ps = pendingSteps();
+  document.querySelectorAll("#cardIn .steps").forEach(bx => bx.classList.toggle("pend", !!ps && bx === ps.bx));
+  $("#next").textContent = ps ? `다음 (${ps.k}/${ps.sp.length})` : pg < pages.length - 1 ? `계속 (${pg + 1}/${pages.length})` : idx === L.cards.length - 1 ? "레슨 마치기" : "다음";
+}
+function revealStep() {
+  if (mode !== "read") return false;
+  const ps = pendingSteps();
+  if (!ps) return false;
+  ps.sp[ps.k].classList.add("on");
+  if (ps.bx.dataset.sk) stepMem[ps.bx.dataset.sk] = ps.k + 1;
+  setNextLabel();
+  return true;
+}
+
+function go(d) {
+  if (mode !== "read") return;
+  if (d > 0 && revealStep()) return;
+  if (d > 0 && pages && pg < pages.length - 1) { pg++; render(1); return; }
+  if (d < 0 && pg > 0) { pg--; render(-1); return; }
+  if (d > 0 && idx === L.cards.length - 1) { finish(); return; }
+  const n = idx + d;
+  if (n < 0 || n >= L.cards.length) return;
+  idx = n; pg = 0;
+  if (d < 0) wantLast = true;
+  render(d);
+}
+
+function finish() {
+  mode = "done";
+  st.set("done_" + L.id, true);
+  st.set("pos_" + L.id, 0);
+  touchStreak();
+  const mi = ALL_LESSONS_META.findIndex(x => x.id === L.id);
+  const nx = mi >= 0 && mi + 1 < ALL_LESSONS_META.length ? ALL_LESSONS_META[mi + 1] : null;
+  setSegs(SECS.length, 0);
+  $("#secName").textContent = "레슨 완료";
+  $("#cardIn").innerHTML = `<div class="done">
+    <div class="badge rv">✓</div>
+    <h2 class="rv">${escHtml(L.code)} ${escHtml(L.title)} 완료</h2>
+    <div class="g2 rv">
+      <div><b>${L.cards.length}</b><i>읽은 카드</i></div>
+      <div><b>${st.get("streak", 1)}일</b><i>연속 학습</i></div>
+    </div>
+    ${nx ? `<div class="box brand rv" style="text-align:left"><div class="lbl">다음 레슨</div><p style="margin:4px 0 0"><b>${escHtml(nx.code)} ${escHtml(nx.title)}</b><br><span class="read">카드 ${nx.cards}장 · ${escHtml(nx.sub)}</span></p></div>` : `<p class="read rv">현재 공개된 레슨을 모두 마쳤어요.</p>`}
+  </div>`;
+  $("#prev").disabled = true;
+  if (nx) {
+    $("#next").textContent = "다음 레슨 시작";
+    $("#next").onclick = () => openLesson(nx.ch, nx.id);
+  } else {
+    $("#next").textContent = "홈으로";
+    $("#next").onclick = closeReader;
+  }
+}
+
+let rsT = null;
+window.addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(refreshReader, 200); });
+$("#next").onclick = () => go(1);
+$("#prev").onclick = () => go(-1);
+
+const NEXT_KEYS = ["ArrowDown", "ArrowRight", "PageDown"], PREV_KEYS = ["ArrowUp", "ArrowLeft", "PageUp"];
+document.addEventListener("keydown", e => {
+  if ($("#reader").classList.contains("hidden") || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+  if (!$("#toc").classList.contains("hidden")) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.key === "Enter") { e.preventDefault(); if (!e.repeat && !$("#next").disabled) $("#next").click(); return; }
+  if (NEXT_KEYS.includes(e.key)) { e.preventDefault(); go(1); }
+  else if (PREV_KEYS.includes(e.key)) { e.preventDefault(); go(-1); }
+});
+
+let tx = null, ty = null;
+$("#stagebox").addEventListener("touchstart", e => {
+  if (e.target.closest("input,svg,button,select")) { tx = null; return; }
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+}, { passive: true });
+function cardScrollEdge(d) {
+  const b = $("#cardv");
+  if (!b || b.scrollHeight <= b.clientHeight + 2) return true;
+  return d > 0 ? b.scrollTop + b.clientHeight >= b.scrollHeight - 2 : b.scrollTop <= 1;
+}
+$("#stagebox").addEventListener("touchend", e => {
+  if (tx == null) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  tx = null;
+  if (mode !== "read" || Math.abs(dy) < 50 || Math.abs(dy) < Math.abs(dx) * 1.2) return;
+  const d = dy < 0 ? 1 : -1;
+  if (cardScrollEdge(d)) go(d);
+});
+let wheelAcc = 0, wheelT = 0;
+$("#stagebox").addEventListener("wheel", e => {
+  if (mode !== "read" || e.ctrlKey) return;
+  const d = e.deltaY > 0 ? 1 : -1;
+  if (!cardScrollEdge(d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now - wheelT < 420) return;
+  wheelAcc += e.deltaY;
+  if (Math.abs(wheelAcc) < 40) return;
+  wheelAcc = 0; wheelT = now;
+  go(d);
+}, { passive: false });
+
+/* ── 레슨 내 목차 시트 (+ 테마 전환) ── */
+$("#tocBtn").onclick = () => {
+  if (!L) return;
+  const cur = mode === "read" ? L.cards[idx].s : SECS.length - 1;
+  $("#tocSheet").innerHTML =
+    `<div class="mhead"><h3>${escHtml(L.code)} ${escHtml(L.title)}</h3><button class="tbtn" id="tocThemeBtn">테마: ${THEME_LABEL[themeMode]}</button></div>` +
+    `<div class="toc-list">` +
+    SECS.map((n, k) => `<button data-k="${k}" class="${k === cur ? "cur" : ""}"><i>${k + 1}.</i><span>${escHtml(n)}</span></button>`).join("") +
+    `</div>`;
+  $("#tocThemeBtn").onclick = e => {
+    e.stopPropagation();
+    themeMode = THEMES[(THEMES.indexOf(themeMode) + 1) % THEMES.length];
+    st.set("theme", themeMode);
+    applyTheme(themeMode);
+    $("#tocThemeBtn").textContent = `테마: ${THEME_LABEL[themeMode]}`;
+  };
+  $("#toc").classList.remove("hidden");
+};
+$("#toc").onclick = e => {
+  if (e.target.id === "tocThemeBtn") return;
+  const b = e.target.closest("button[data-k]");
+  if (b) {
+    const k = +b.dataset.k;
+    mode = "read";
+    idx = Math.max(0, L.cards.findIndex(c => c.s === k));
+    pg = 0;
+    $("#next").onclick = () => go(1);
+    render(1);
+  }
+  $("#toc").classList.add("hidden");
+};
+
+/* ── 진도 백업·복원 모달 ── */
+function snapshotProgress() {
+  const data = { v: 1, at: new Date().toISOString(), items: {} };
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key || !key.startsWith(SKEY)) continue;
+      const k = key.slice(SKEY.length);
+      if (k === "fs" || k === "view") continue;
+      data.items[k] = JSON.parse(localStorage.getItem(key));
+    }
+  } catch (e) {}
+  return data;
+}
+function encodeBackup(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = "";
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return "BC1:" + btoa(bin);
+}
+function decodeBackup(str) {
+  const s = str.trim();
+  if (s.startsWith("{")) return JSON.parse(s);
+  const raw = s.startsWith("BC1:") ? s.slice(4) : s;
+  const bin = atob(raw);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function applyRestore(obj) {
+  if (!obj || typeof obj !== "object" || !obj.items || typeof obj.items !== "object") {
+    throw new Error("invalid format");
+  }
+  let count = 0;
+  for (const [k, v] of Object.entries(obj.items)) {
+    if (k === "fs" || k === "view") continue;
+    if (k.startsWith("done_") && st.get(k, false)) continue; // 이미 완료한 레슨은 유지
+    st.set(k, v);
+    count++;
+  }
+  themeMode = st.get("theme", themeMode);
+  applyTheme(themeMode);
+  home();
+  return count;
+}
+
+$("#backupBtn").onclick = () => {
+  $("#exportCode").value = encodeBackup(snapshotProgress());
+  $("#importCode").value = "";
+  $("#backupModal").classList.remove("hidden");
+};
+$("#backupClose").onclick = () => $("#backupModal").classList.add("hidden");
+$("#backupModal").onclick = e => { if (e.target.id === "backupModal") $("#backupModal").classList.add("hidden"); };
+$("#copyCodeBtn").onclick = async () => {
+  const txt = $("#exportCode").value;
+  try { await navigator.clipboard.writeText(txt); toast("진도 코드를 복사했어요"); }
+  catch (e) { $("#exportCode").select(); document.execCommand("copy"); toast("진도 코드를 복사했어요"); }
+};
+$("#dlJsonBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify(snapshotProgress(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `biochem-progress-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast("진도 파일을 저장했어요");
+};
+$("#restoreCodeBtn").onclick = () => {
+  try {
+    const n = applyRestore(decodeBackup($("#importCode").value));
+    $("#backupModal").classList.add("hidden");
+    toast(`진도를 복원했어요 (${n}개 항목 반영)`);
+  } catch (e) {
+    toast("올바른 진도 코드가 아니에요");
+  }
+};
+$("#uploadJsonBtn").onclick = () => $("#jsonFileInput").click();
+$("#jsonFileInput").onchange = e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const n = applyRestore(decodeBackup(String(r.result || "")));
+      $("#backupModal").classList.add("hidden");
+      toast(`진도 파일을 복원했어요 (${n}개 항목 반영)`);
+    } catch (err) {
+      toast("파일 형식을 읽지 못했어요");
+    }
+  };
+  r.readAsText(f, "utf-8");
+  e.target.value = "";
+};
+
+home();
+</script>
+</body>
+</html>
